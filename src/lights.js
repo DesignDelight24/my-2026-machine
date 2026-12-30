@@ -14,7 +14,8 @@ export const PATTERNS = {
   Breathing: (t) => [0.9, 0.12, 1].map((v) => v * (0.12 + 0.88 * Math.pow(0.5 + 0.5 * Math.sin(t * 1.3), 1.6))),
   Holidays: (t, p, g) => { const k = Math.floor(p * 8 + g + t * 0.9) % 2; return k ? [1, 0.02, 0.02] : [0.02, 0.8, 0.08]; },
 };
-export const N_LED = 24, GROUPS = 8;
+export const N_LED = 24;
+export const GROUPS = 8;
 export class Lights {
   constructor() { this.px = new Uint8Array(N_LED * GROUPS * 4).fill(255); this.avg = Array.from({ length: GROUPS }, () => [0, 0, 0]); this.name = 'Rainbow'; this.prev = null; this.blend = 1; this.speed = 1; }
   set(name) { if (name !== this.name && PATTERNS[name]) { this.prev = this.name; this.name = name; this.blend = 0; } }

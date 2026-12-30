@@ -1,0 +1,8 @@
+// node tools/stills.cjs   one square picture per month: shown before the 3D starts, and instead of it where there is no WebGL2
+const { browser } = require('F:/dva-academy/_build130_the_hall/tools/common130.cjs'), http = require('http'), fs = require('fs'), path = require('path'), { spawnSync } = require('child_process'), ROOT = path.resolve(__dirname, '..');
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.mp4': 'video/mp4' };
+const s = http.createServer((q, r) => { const f = path.join(ROOT, q.url.split('?')[0].replace(/\/$/, '/index.html')); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': T[path.extname(f)] || 'x' }); r.end(fs.readFileSync(f)); }).listen(0, async () => {
+  let sum = 0; await browser('chip', async (b) => { const c = await b.newContext({ viewport: { width: 900, height: 900 } }), p = await c.newPage(); p.on('pageerror', (e) => console.log('ERROR', e.message));
+    for (let n = 0; n <= 13; n++) { await p.goto(`http://127.0.0.1:${s.address().port}/?still&square&m=${n}`); await p.addStyleTag({ content: '.copy,.count,.rail,#still{display:none!important}.stage::after{display:none!important}#pc{opacity:1!important;transition:none!important}' }); await p.waitForFunction('window.__frames>3'); const png = await p.screenshot({ clip: { x: 0, y: 0, width: 900, height: 900 } });
+      const out = path.join(ROOT, `media/still-${n}.webp`); spawnSync('ffmpeg', ['-v', 'error', '-y', '-f', 'png_pipe', '-i', '-', '-c:v', 'libwebp', '-quality', '74', out], { input: png, stdio: ['pipe', 'inherit', 'inherit'] }); sum += fs.statSync(out).size; } }, 110);
+  console.log('14 pictures,', Math.round(sum / 1024), 'KB'); s.close(); process.exit(0); });

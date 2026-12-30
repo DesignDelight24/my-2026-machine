@@ -3,24 +3,307 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My 2026 is a PC you can open</title>
+<meta name="description" content="130 classes, nine games and a home-built PC: my 2026 as a machine you can open, month by month.">
+<meta name="theme-color" content="#030407">
 <link rel="icon" href="data:,">
+<link rel="preload" as="image" href="media/still-0.webp" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="src/style.css">
+<noscript><style>.rail,.go,#txt{display:none!important}</style></noscript>
 </head>
-<body>
-<main class="stage" data-month="0">
-  <canvas id="pc" aria-label="A 3D model of my PC. Drag to turn it."></canvas>
+<body data-month="0">
+<main>
+<!--stage-->
+<div class="stage" id="machine">
+  <img id="still" src="media/still-0.webp" data-stills="media/still-{n}.webp" width="900" height="900" alt="">
+  <canvas id="pc" role="img" aria-label="A 3D model of my PC. The dial below adds one part for every month."></canvas>
   <section class="copy" aria-live="polite">
     <p class="when" id="when">2026</p>
     <h1 id="head">My 2026 is a PC you can open</h1>
     <p class="txt" id="txt">Every month added one part. Press the button.</p>
-    <div class="links" id="links"><button class="go" id="power">Power on</button></div>
+    <div class="links" id="links"><button class="go" type="button">Power on</button><a class="quiet" href="#list">Read it as a list</a></div>
   </section>
   <p class="count" id="count" hidden><b>0</b> <span>classes so far</span></p>
-  <nav class="rail" aria-label="Months of 2026">
+  <nav class="rail" aria-label="Months of the year">
     <input id="dial" type="range" min="0" max="13" step="1" value="0" aria-label="Month" aria-valuetext="Before the year">
     <ol id="ticks" aria-hidden="true"></ol>
   </nav>
+</div>
+<!--/stage-->
+
+<section class="real" id="real">
+  <figure>
+    <video id="film" src="media/lights.mp4" poster="media/lights.webp" width="720" height="900" muted loop playsinline preload="none" aria-label="My real PC with the rainbow lights, filmed in slow motion"></video>
+    <button id="play" type="button" hidden>Pause</button>
+  </figure>
+  <div>
+    <h2>And this is the real one</h2>
+    <p>The model above copies this PC. Its lights and fans are set by SOP, the program I started in March: 15 light patterns, and a processor fan that went from 1,194 to 1,520 turns a minute when SOP asked.</p>
+    <p>If SOP goes quiet for five seconds, the PC takes its fans back by itself.</p>
+    <p class="small">Filmed on December 30 with the rainbow pattern, in slow motion.</p>
+  </div>
+</section>
+
+<section class="games" id="games">
+  <h2>Nine games, one click each</h2>
+  <ul>
+    <li><a href="https://park-panic.ddsboston.com/" target="_blank" rel="noopener"><img src="media/games/parkpanic.webp" width="560" height="294" loading="lazy" decoding="async" alt=""><b>Park Panic!</b><span>24 rides, one rude AI host</span></a></li>
+    <li><a href="https://nibble-nitro-lab.ddsboston.com/" target="_blank" rel="noopener"><img src="media/games/nnlab.webp" width="560" height="294" loading="lazy" decoding="async" alt=""><b>Nibble Nitro Lab</b><span>Kart racing across giant kitchens</span></a></li>
+    <li><a href="https://low-tide-crew.ddsboston.com/" target="_blank" rel="noopener"><img src="media/games/lowtide.webp" width="560" height="294" loading="lazy" decoding="async" alt=""><b>Low Tide Crew</b><span>Move the tide, find seven friends</span></a></li>
+    <li><a href="https://velocity.ddsboston.com/" target="_blank" rel="noopener"><img src="media/games/vn.webp" width="560" height="294" loading="lazy" decoding="async" alt=""><b>Velocity Nexus</b><span>Eight circuits, ghost laps to share</span></a></li>
+    <li><a href="https://volthaven.ddsboston.com/" target="_blank" rel="noopener"><img src="media/games/vh64.webp" width="560" height="294" loading="lazy" decoding="async" alt=""><b>VOLTHAVEN 64</b><span>A 3D platformer with 17 bosses</span></a></li>
+    <li><a href="https://shredder.ddsboston.com/" target="_blank" rel="noopener"><img src="media/games/shr.webp" width="560" height="294" loading="lazy" decoding="async" alt=""><b>Shredder</b><span>Jigsaws of 24 metal tour posters</span></a></li>
+    <li><a href="https://dragonfly-crush2.ddsboston.com/" target="_blank" rel="noopener"><img src="media/games/dc2.webp" width="560" height="294" loading="lazy" decoding="async" alt=""><b>Dragonfly Crush 2</b><span>100 levels in a garden that follows your clock</span></a></li>
+    <li><a href="https://ddsboston.com/pages/dragonfly-crush-match-3-browser-game" target="_blank" rel="noopener"><img src="media/games/dc1.webp" width="560" height="294" loading="lazy" decoding="async" alt=""><b>Dragonfly Crush</b><span>50 levels, the one that came first</span></a></li>
+    <li><a href="https://ashaveth.ddsboston.com/" target="_blank" rel="noopener"><img src="media/games/ash.webp" width="560" height="294" loading="lazy" decoding="async" alt=""><b>ASHAVETH</b><span>Dark fantasy, played day by day. 18+</span></a></li>
+  </ul>
+</section>
+
+<section class="list" id="list">
+  <h2>The year as a list</h2>
+  <p>130 classes, one memory cell each. Every cell opens its class.</p>
+  <p class="skip"><a href="#months">Skip the 130 cells</a></p>
+  <ul class="cells" id="cells"><li><a href="https://ddsboston.com/pages/dds-vibe-academy#manifesto" target="_blank" rel="noopener" class="m0" data-n="7" data-d="2025-09-01" data-t="The Vibe Coder's Manifesto" aria-label="#7 The Vibe Coder's Manifesto, September 1, 2025"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-cursor-masterclass" target="_blank" rel="noopener" class="m0" data-n="10" data-d="2025-10-22" data-t="The Cursor Onramp" aria-label="#10 The Cursor Onramp, October 22, 2025"></a></li>
+<li><a href="https://ddsboston.com/pages/chatgpt-image-shopify-masterclass" target="_blank" rel="noopener" class="m0" data-n="12" data-d="2025-10-30" data-t="ChatGPT Foundations" aria-label="#12 ChatGPT Foundations, October 30, 2025"></a></li>
+<li><a href="https://ddsboston.com/pages/claude-code-masterclass-2026-foundation-and-mastery" target="_blank" rel="noopener" class="m0" data-n="8" data-d="2025-11-10" data-t="The Claude Onramp" aria-label="#8 The Claude Onramp, November 10, 2025"></a></li>
+<li><a href="https://ddsboston.com/pages/gemini-code-assistant-master-guide" target="_blank" rel="noopener" class="m0" data-n="9" data-d="2025-12-05" data-t="Gemini Code Assistant Foundations" aria-label="#9 Gemini Code Assistant Foundations, December 5, 2025"></a></li>
+<li><a href="https://ddsboston.com/pages/ollama-for-windows-complete-free-guide-every-model-plugin-setup-step-design-delight-studio" target="_blank" rel="noopener" class="m0" data-n="11" data-d="2025-12-15" data-t="Ollama for Windows" aria-label="#11 Ollama for Windows, December 15, 2025"></a></li>
+<li><a href="https://ddsboston.com/pages/how-i-built-my-shopify-store-with-claude-ai-the-2025-journey" target="_blank" rel="noopener" class="m1" data-n="58" data-d="2026-01-01" data-t="How I Built My Shopify Store with Claude AI" aria-label="#58 How I Built My Shopify Store with Claude AI, January 1, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/the-synthetic-director-autonomous-creative-agency-ai-case-study" target="_blank" rel="noopener" class="m1" data-n="36" data-d="2026-01-05" data-t="Synthetic Director" aria-label="#36 Synthetic Director, January 5, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/agi-nexus-autonomous-digital-office-technical-whiteboard" target="_blank" rel="noopener" class="m1" data-n="33" data-d="2026-01-06" data-t="AGI Nexus" aria-label="#33 AGI Nexus, January 6, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-hydrogen-masterclass" target="_blank" rel="noopener" class="m1" data-n="14" data-d="2026-01-08" data-t="Hydrogen Foundations" aria-label="#14 Hydrogen Foundations, January 8, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/shopify-sidekick-masterclass-2026-complete-ai-prompting-guide" target="_blank" rel="noopener" class="m1" data-n="13" data-d="2026-01-18" data-t="The Sidekick Onramp" aria-label="#13 The Sidekick Onramp, January 18, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/chatgpt-image-shopify-masterclass" target="_blank" rel="noopener" class="m1" data-n="24" data-d="2026-01-22" data-t="ChatGPT Images 1 Masterclass" aria-label="#24 ChatGPT Images 1 Masterclass, January 22, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/free-vibe-code-masterclass-2026-shopify-renaissance-edition-claude-4-5-ai" target="_blank" rel="noopener" class="m1" data-n="57" data-d="2026-01-24" data-t="Vibe Code Masterclass 2026 (Renaissance Edition)" aria-label="#57 Vibe Code Masterclass 2026 (Renaissance Edition), January 24, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/one-prompt-app-library-for-shopify-store-owners" target="_blank" rel="noopener" class="m1" data-n="50" data-d="2026-01-30" data-t="One-Prompt App Library for Shopify Store Owners" aria-label="#50 One-Prompt App Library for Shopify Store Owners, January 30, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/google-antigravity-masterclass-2026-the-definitive-vibe-coding-guide" target="_blank" rel="noopener" class="m2" data-n="18" data-d="2026-02-02" data-t="Antigravity First Light" aria-label="#18 Antigravity First Light, February 2, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/atelier-os-multi-agent-ai-system-built-in-52-hours-design-delight-studio" target="_blank" rel="noopener" class="m2" data-n="32" data-d="2026-02-15" data-t="Atelier OS" aria-label="#32 Atelier OS, February 15, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/gemini-3-1-pro-preview-the-definitive-vibe-coding-guide-for-2026-design-delight-studio" target="_blank" rel="noopener" class="m2" data-n="17" data-d="2026-02-25" data-t="Gemini 3 Deep Think Patterns" aria-label="#17 Gemini 3 Deep Think Patterns, February 25, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/the-vibe-coders-haven-february-2026-every-new-ai-model-tool-for-vibe-coding-design-delight-studio" target="_blank" rel="noopener" class="m2" data-n="56" data-d="2026-02-25" data-t="Vibe Coder's Haven: February 2026" aria-label="#56 Vibe Coder's Haven: February 2026, February 25, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/ollama-for-windows-complete-free-guide-every-model-plugin-setup-step-design-delight-studio" target="_blank" rel="noopener" class="m3" data-n="22" data-d="2026-03-10" data-t="Ollama for Windows: Models and Plugins" aria-label="#22 Ollama for Windows: Models and Plugins, March 10, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/robert-mccullock-professional-portfolio-2026" target="_blank" rel="noopener" class="m3" data-n="45" data-d="2026-03-28" data-t="The Sovereign AI Stack" aria-label="#45 The Sovereign AI Stack, March 28, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/antigravity-multi-model-masterclass" target="_blank" rel="noopener" class="m4" data-n="46" data-d="2026-04-02" data-t="Multi-Model Orchestration" aria-label="#46 Multi-Model Orchestration, April 2, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/shopify-sidekick-masterclass-2026-complete-ai-prompting-guide" target="_blank" rel="noopener" class="m4" data-n="21" data-d="2026-04-04" data-t="Sidekick Power Patterns" aria-label="#21 Sidekick Power Patterns, April 4, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/google-antigravity-masterclass-2026-s-tier-edition" target="_blank" rel="noopener" class="m4" data-n="19" data-d="2026-04-08" data-t="Antigravity In Production" aria-label="#19 Antigravity In Production, April 8, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/claude-code-masterclass-2026-foundation-and-mastery" target="_blank" rel="noopener" class="m4" data-n="15" data-d="2026-04-16" data-t="Claude Code Masterclass Part 1" aria-label="#15 Claude Code Masterclass Part 1, April 16, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/claude-code-masterclass-2026-production-playbook" target="_blank" rel="noopener" class="m4" data-n="16" data-d="2026-04-16" data-t="Claude Code Masterclass Part 2" aria-label="#16 Claude Code Masterclass Part 2, April 16, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/the-vibe-coders-haven-march-2026" target="_blank" rel="noopener" class="m4" data-n="55" data-d="2026-04-16" data-t="Vibe Coder's Haven: March 2026" aria-label="#55 Vibe Coder's Haven: March 2026, April 16, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/masterclass-image-gen-routing" target="_blank" rel="noopener" class="m4" data-n="53" data-d="2026-04-18" data-t="Image Gen Routing Masterclass" aria-label="#53 Image Gen Routing Masterclass, April 18, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/masterclass-video-routing" target="_blank" rel="noopener" class="m4" data-n="54" data-d="2026-04-18" data-t="Video Routing Masterclass" aria-label="#54 Video Routing Masterclass, April 18, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-sovereign-orchestrator-case-study" target="_blank" rel="noopener" class="m4" data-n="40" data-d="2026-04-20" data-t="Trilogy 01: Sovereign Orchestrator Case Study" aria-label="#40 Trilogy 01: Sovereign Orchestrator Case Study, April 20, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/vibetube-ai" target="_blank" rel="noopener" class="m4" data-n="29" data-d="2026-04-22" data-t="VibeTube AI" aria-label="#29 VibeTube AI, April 22, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-hydrogen-masterclass" target="_blank" rel="noopener" class="m4" data-n="26" data-d="2026-04-25" data-t="Hydrogen Storefront Build" aria-label="#26 Hydrogen Storefront Build, April 25, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/gemini-3-1-pro-preview-the-definitive-vibe-coding-guide-for-2026-design-delight-studio" target="_blank" rel="noopener" class="m4" data-n="44" data-d="2026-04-25" data-t="Gemini 3.1 Pro: The Pivot" aria-label="#44 Gemini 3.1 Pro: The Pivot, April 25, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/ai-cost-engineering-masterclass" target="_blank" rel="noopener" class="m4" data-n="52" data-d="2026-04-29" data-t="AI Cost Engineering Masterclass" aria-label="#52 AI Cost Engineering Masterclass, April 29, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/the-vibe-coders-haven-april-2026" target="_blank" rel="noopener" class="m4" data-n="34" data-d="2026-04-30" data-t="Vibe Coder's Haven Series" aria-label="#34 Vibe Coder's Haven Series, April 30, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-synthetic-director-case-study" target="_blank" rel="noopener" class="m4" data-n="41" data-d="2026-04-30" data-t="Trilogy 02: Synthetic Director Case Study" aria-label="#41 Trilogy 02: Synthetic Director Case Study, April 30, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/robert-mccullock-professional-portfolio-2026" target="_blank" rel="noopener" class="m5" data-n="47" data-d="2026-05-01" data-t="The Architect's Workshop" aria-label="#47 The Architect's Workshop, May 1, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-claude-landing-pages" target="_blank" rel="noopener" class="m5" data-n="28" data-d="2026-05-11" data-t="Claude Landing Pages" aria-label="#28 Claude Landing Pages, May 11, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-cursor-masterclass" target="_blank" rel="noopener" class="m5" data-n="20" data-d="2026-05-14" data-t="Cursor 3 Masterclass" aria-label="#20 Cursor 3 Masterclass, May 14, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-chatgpt-images-2-masterclass" target="_blank" rel="noopener" class="m5" data-n="25" data-d="2026-05-14" data-t="ChatGPT Images 2 Masterclass" aria-label="#25 ChatGPT Images 2 Masterclass, May 14, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-sovereign-orchestrator-case-study" target="_blank" rel="noopener" class="m5" data-n="37" data-d="2026-05-14" data-t="Sovereign Orchestrator" aria-label="#37 Sovereign Orchestrator, May 14, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-nicheforge-case-study" target="_blank" rel="noopener" class="m5" data-n="30" data-d="2026-05-15" data-t="NicheForge V3" aria-label="#30 NicheForge V3, May 15, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-nicheforge-case-study" target="_blank" rel="noopener" class="m5" data-n="42" data-d="2026-05-15" data-t="Trilogy 03: NicheForge Case Study" aria-label="#42 Trilogy 03: NicheForge Case Study, May 15, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-desktop-apps-portfolio" target="_blank" rel="noopener" class="m5" data-n="43" data-d="2026-05-15" data-t="DVA Desktop Apps Portfolio" aria-label="#43 DVA Desktop Apps Portfolio, May 15, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-antigravity-2-masterclass" target="_blank" rel="noopener" class="m5" data-n="23" data-d="2026-05-19" data-t="Antigravity 2.0 Masterclass" aria-label="#23 Antigravity 2.0 Masterclass, May 19, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-google-io-2026-complete-ai-stack" target="_blank" rel="noopener" class="m5" data-n="35" data-d="2026-05-22" data-t="Google I/O 2026: Complete AI Stack" aria-label="#35 Google I/O 2026: Complete AI Stack, May 22, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-homepage-upgrade-masterclass" target="_blank" rel="noopener" class="m5" data-n="31" data-d="2026-05-24" data-t="Homepage Upgrade Masterclass" aria-label="#31 Homepage Upgrade Masterclass, May 24, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-antigravity-onramp-masterclass" target="_blank" rel="noopener" class="m5" data-n="6" data-d="2026-05-27" data-t="Antigravity Onramp" aria-label="#6 Antigravity Onramp, May 27, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-what-is-vibe-coding-masterclass" target="_blank" rel="noopener" class="m5" data-n="1" data-d="2026-05-28" data-t="What Is Vibe Coding" aria-label="#1 What Is Vibe Coding, May 28, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-first-ai-environment-masterclass" target="_blank" rel="noopener" class="m5" data-n="2" data-d="2026-05-28" data-t="Your First AI Environment" aria-label="#2 Your First AI Environment, May 28, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-prompting-as-specification-masterclass" target="_blank" rel="noopener" class="m5" data-n="3" data-d="2026-05-28" data-t="Prompting as Specification" aria-label="#3 Prompting as Specification, May 28, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-reading-directing-code-masterclass" target="_blank" rel="noopener" class="m5" data-n="4" data-d="2026-05-28" data-t="Reading &amp;amp; Directing AI Code" aria-label="#4 Reading &amp;amp; Directing AI Code, May 28, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-vibe-build-loop-masterclass" target="_blank" rel="noopener" class="m5" data-n="5" data-d="2026-05-28" data-t="The Vibe Build Loop" aria-label="#5 The Vibe Build Loop, May 28, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-sovereign-rag-masterclass" target="_blank" rel="noopener" class="m5" data-n="27" data-d="2026-05-28" data-t="Sovereign RAG Masterclass" aria-label="#27 Sovereign RAG Masterclass, May 28, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-mcp-server-forge-masterclass" target="_blank" rel="noopener" class="m5" data-n="38" data-d="2026-05-28" data-t="MCP Server Forge" aria-label="#38 MCP Server Forge, May 28, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-seo-magnet-masterclass" target="_blank" rel="noopener" class="m5" data-n="39" data-d="2026-05-28" data-t="SEO Magnet V2" aria-label="#39 SEO Magnet V2, May 28, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-gemini-3-5-flash-masterclass" target="_blank" rel="noopener" class="m5" data-n="48" data-d="2026-05-30" data-t="Gemini 3.5 Flash Masterclass" aria-label="#48 Gemini 3.5 Flash Masterclass, May 30, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-opus-4-8-masterclass" target="_blank" rel="noopener" class="m5" data-n="49" data-d="2026-05-30" data-t="Claude Opus 4.8 Masterclass" aria-label="#49 Claude Opus 4.8 Masterclass, May 30, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-claude-cowork-masterclass" target="_blank" rel="noopener" class="m5" data-n="51" data-d="2026-05-31" data-t="Claude Cowork Masterclass" aria-label="#51 Claude Cowork Masterclass, May 31, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-one-prompt-app-library-masterclass" target="_blank" rel="noopener" class="m5" data-n="59" data-d="2026-05-31" data-t="One-Prompt App Library 2.0" aria-label="#59 One-Prompt App Library 2.0, May 31, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-antigravity-ide-2-0-masterclass" target="_blank" rel="noopener" class="m6" data-n="61" data-d="2026-06-01" data-t="Antigravity IDE 2.0 Masterclass" aria-label="#61 Antigravity IDE 2.0 Masterclass, June 1, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-claude-fable-5-masterclass" target="_blank" rel="noopener" class="m6" data-n="60" data-d="2026-06-09" data-t="Claude Fable 5 Masterclass" aria-label="#60 Claude Fable 5 Masterclass, June 9, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-veed-automation-masterclass" target="_blank" rel="noopener" class="m6" data-n="62" data-d="2026-06-14" data-t="VEED Automation Masterclass" aria-label="#62 VEED Automation Masterclass, June 14, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-sovereign-orchestrator-masterclass" target="_blank" rel="noopener" class="m6" data-n="63" data-d="2026-06-18" data-t="Sovereign Orchestrator Pro V6.0" aria-label="#63 Sovereign Orchestrator Pro V6.0, June 18, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-sidekick-3-masterclass" target="_blank" rel="noopener" class="m6" data-n="64" data-d="2026-06-19" data-t="Shopify Sidekick 3.0 Masterclass" aria-label="#64 Shopify Sidekick 3.0 Masterclass, June 19, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-spark-vs-cowork-masterclass" target="_blank" rel="noopener" class="m6" data-n="65" data-d="2026-06-29" data-t="Spark vs Cowork" aria-label="#65 Spark vs Cowork, June 29, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-cowork-production-stack-masterclass" target="_blank" rel="noopener" class="m6" data-n="66" data-d="2026-06-29" data-t="Cowork Production Stack" aria-label="#66 Cowork Production Stack, June 29, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-ollama-definitive-masterclass" target="_blank" rel="noopener" class="m7" data-n="67" data-d="2026-07-12" data-t="The Definitive Ollama Masterclass" aria-label="#67 The Definitive Ollama Masterclass, July 12, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-prototype-to-published-aaa-game-masterclass" target="_blank" rel="noopener" class="m7" data-n="68" data-d="2026-07-13" data-t="Prototype to Published: AAA Browser Game" aria-label="#68 Prototype to Published: AAA Browser Game, July 13, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-gemini-omni-masterclass" target="_blank" rel="noopener" class="m7" data-n="69" data-d="2026-07-23" data-t="Gemini Omni Masterclass" aria-label="#69 Gemini Omni Masterclass, July 23, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-gemini-3-6-flash-masterclass" target="_blank" rel="noopener" class="m7" data-n="70" data-d="2026-07-23" data-t="Gemini 3.6 Flash Masterclass" aria-label="#70 Gemini 3.6 Flash Masterclass, July 23, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-evals-testing-ai-output-masterclass" target="_blank" rel="noopener" class="m7" data-n="71" data-d="2026-07-24" data-t="Evals &amp;amp; Testing AI Output" aria-label="#71 Evals &amp;amp; Testing AI Output, July 24, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-security-ai-generated-code-masterclass" target="_blank" rel="noopener" class="m7" data-n="72" data-d="2026-07-25" data-t="Security of AI-Generated Code" aria-label="#72 Security of AI-Generated Code, July 25, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-git-ai-workflows-masterclass" target="_blank" rel="noopener" class="m7" data-n="73" data-d="2026-07-25" data-t="Git + AI Workflows" aria-label="#73 Git + AI Workflows, July 25, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-deployment-cicd-masterclass" target="_blank" rel="noopener" class="m7" data-n="74" data-d="2026-07-25" data-t="Deployment &amp;amp; CI/CD for AI-Built Code" aria-label="#74 Deployment &amp;amp; CI/CD for AI-Built Code, July 25, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-antigravity-skill-architect-masterclass" target="_blank" rel="noopener" class="m7" data-n="75" data-d="2026-07-25" data-t="Antigravity Skill Architect" aria-label="#75 Antigravity Skill Architect, July 25, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-design-to-code-masterclass" target="_blank" rel="noopener" class="m7" data-n="76" data-d="2026-07-25" data-t="Design-to-Code" aria-label="#76 Design-to-Code, July 25, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-cursor-full-repo-refactor-masterclass" target="_blank" rel="noopener" class="m7" data-n="77" data-d="2026-07-25" data-t="Cursor in the Wild: Full-Repo Refactor" aria-label="#77 Cursor in the Wild: Full-Repo Refactor, July 25, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-chatgpt-gpt-5-6-masterclass" target="_blank" rel="noopener" class="m7" data-n="78" data-d="2026-07-25" data-t="GPT-5.6 for Vibe Coders" aria-label="#78 GPT-5.6 for Vibe Coders, July 25, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-opus-5-effort-dial-masterclass" target="_blank" rel="noopener" class="m8" data-n="79" data-d="2026-08-01" data-t="Opus 5: The Effort Dial" aria-label="#79 Opus 5: The Effort Dial, August 1, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-ollama-local-only-gate-masterclass" target="_blank" rel="noopener" class="m8" data-n="80" data-d="2026-08-01" data-t="Your GPU or Nothing: The Ollama Gate" aria-label="#80 Your GPU or Nothing: The Ollama Gate, August 1, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-observability-webgl-masterclass" target="_blank" rel="noopener" class="m8" data-n="81" data-d="2026-08-03" data-t="You Cannot Debug What You Cannot See" aria-label="#81 You Cannot Debug What You Cannot See, August 3, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-ten-gates-engagement-engine-masterclass" target="_blank" rel="noopener" class="m8" data-n="82" data-d="2026-08-17" data-t="Ten Gates or It Doesn't Post: The Autonomous Engagement Engine" aria-label="#82 Ten Gates or It Doesn't Post: The Autonomous Engagement Engine, August 17, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-gemini-3-7-flash-masterclass" target="_blank" rel="noopener" class="m8" data-n="83" data-d="2026-08-17" data-t="The Model Wrote This Class: Gemini 3.7 Flash, Tested On Itself" aria-label="#83 The Model Wrote This Class: Gemini 3.7 Flash, Tested On Itself, August 17, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-zero-code-shopify-masterclass" target="_blank" rel="noopener" class="m8" data-n="84" data-d="2026-08-19" data-t="1,032 Words, Zero Lines of Code: Rebuilding a Live Shopify Store in Claude Cowork" aria-label="#84 1,032 Words, Zero Lines of Code: Rebuilding a Live Shopify Store in Claude Cowork, August 19, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-agent-team-work-orders-masterclass" target="_blank" rel="noopener" class="m8" data-n="85" data-d="2026-08-23" data-t="1 of 10 Alone, 8 of 8 With a Team: Running Nine AI Agents on One Codebase" aria-label="#85 1 of 10 Alone, 8 of 8 With a Team: Running Nine AI Agents on One Codebase, August 23, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-volthaven-64-masterclass" target="_blank" rel="noopener" class="m8" data-n="86" data-d="2026-08-24" data-t="Everyone's Retro 3D Is a PlayStation: 19 Techniques That Actually Make an N64 Game" aria-label="#86 Everyone's Retro 3D Is a PlayStation: 19 Techniques That Actually Make an N64 Game, August 24, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-dragonfly-crush-2-masterclass" target="_blank" rel="noopener" class="m9" data-n="87" data-d="2026-09-04" data-t="We Built 100 Levels in 55 Hours: What Shipping a Game With an AI Agent Actually Takes" aria-label="#87 We Built 100 Levels in 55 Hours: What Shipping a Game With an AI Agent Actually Takes, September 4, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-ashaveth-masterclass" target="_blank" rel="noopener" class="m9" data-n="88" data-d="2026-09-04" data-t="46 Documents. One Was Stale in 32 Minutes: Auditing a Codebase Against Its Own Paperwork" aria-label="#88 46 Documents. One Was Stale in 32 Minutes: Auditing a Codebase Against Its Own Paperwork, September 4, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-gemini-3-8-flash-masterclass" target="_blank" rel="noopener" class="m9" data-n="89" data-d="2026-09-04" data-t="The Model Got Smarter. Your Ceiling Didn't: Gemini 3.8 Flash, Measured" aria-label="#89 The Model Got Smarter. Your Ceiling Didn't: Gemini 3.8 Flash, Measured, September 4, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-claude-fable-5-1-masterclass" target="_blank" rel="noopener" class="m9" data-n="90" data-d="2026-09-05" data-t="Fable 5.1 Went 17 for 18. The Miss Was Mine: Claude Fable 5.1, Tested From the Outside" aria-label="#90 Fable 5.1 Went 17 for 18. The Miss Was Mine: Claude Fable 5.1, Tested From the Outside, September 5, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-antigravity-advanced-masterclass" target="_blank" rel="noopener" class="m9" data-n="91" data-d="2026-09-05" data-t="Google Antigravity 2.0, Advanced: One Sentence In. A Week of Work Out." aria-label="#91 Google Antigravity 2.0, Advanced: One Sentence In. A Week of Work Out., September 5, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-self-service-directory-masterclass" target="_blank" rel="noopener" class="m9" data-n="92" data-d="2026-09-13" data-t="$25 In. Live in Sixty Seconds.: Building a Fully Automated Self-Service Directory" aria-label="#92 $25 In. Live in Sixty Seconds.: Building a Fully Automated Self-Service Directory, September 13, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-verifiable-claims-masterclass" target="_blank" rel="noopener" class="m9" data-n="93" data-d="2026-09-21" data-t="651 Assertions. A Photograph Won.: Publishing Claims That Survive Being Checked" aria-label="#93 651 Assertions. A Photograph Won.: Publishing Claims That Survive Being Checked, September 21, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-ai-shopify-liquid-linter-masterclass" target="_blank" rel="noopener" class="m9" data-n="94" data-d="2026-09-22" data-t="Let the Model Write Liquid, Never Let It Publish: Gating AI-Generated Shopify Code" aria-label="#94 Let the Model Write Liquid, Never Let It Publish: Gating AI-Generated Shopify Code, September 22, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-claude-opus-5-5-masterclass" target="_blank" rel="noopener" class="m9" data-n="95" data-d="2026-09-23" data-t="You Can't Turn My Thinking Off: Claude Opus 5.5, Mastered" aria-label="#95 You Can't Turn My Thinking Off: Claude Opus 5.5, Mastered, September 23, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-claude-sonnet-5-5-masterclass" target="_blank" rel="noopener" class="m10" data-n="96" data-d="2026-10-04" data-t="24 of 25 at 42% of the Bill: Claude Sonnet 5.5, Measured Against Opus 5.5" aria-label="#96 24 of 25 at 42% of the Bill: Claude Sonnet 5.5, Measured Against Opus 5.5, October 4, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-antigravity-plugins-masterclass" target="_blank" rel="noopener" class="m10" data-n="97" data-d="2026-10-05" data-t="Antigravity Plugins: What the Marketplace Does and What One Install Cost" aria-label="#97 Antigravity Plugins: What the Marketplace Does and What One Install Cost, October 5, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-first-ai-bug-fix-masterclass" target="_blank" rel="noopener" class="m10" data-n="98" data-d="2026-10-06" data-t="AI Bug Fix: 74 of 75 Recorded Runs Passed Tests the Agent Never Saw" aria-label="#98 AI Bug Fix: 74 of 75 Recorded Runs Passed Tests the Agent Never Saw, October 6, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-build-an-antigravity-plugin-masterclass" target="_blank" rel="noopener" class="m10" data-n="99" data-d="2026-10-06" data-t="Build Your Own Antigravity Plugin" aria-label="#99 Build Your Own Antigravity Plugin, October 6, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-claude-code-headless-automation-masterclass" target="_blank" rel="noopener" class="m10" data-n="100" data-d="2026-10-11" data-t="Claude Code Headless: All 247 Recorded Runs Exited 0, Even the One That Fixed Nothing" aria-label="#100 Claude Code Headless: All 247 Recorded Runs Exited 0, Even the One That Fixed Nothing, October 11, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-claude-code-cost-reading-the-bill-masterclass" target="_blank" rel="noopener" class="m10" data-n="101" data-d="2026-10-11" data-t="Claude Code Cost: Cache Reads Were 75% of the Tokens and 6.5% of the Dollars" aria-label="#101 Claude Code Cost: Cache Reads Were 75% of the Tokens and 6.5% of the Dollars, October 11, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-tdd-with-ai-tests-before-prompts-masterclass" target="_blank" rel="noopener" class="m10" data-n="102" data-d="2026-10-12" data-t="TDD with AI: 10 of 11 Runs Failed a Test on a Case the Prompt Left Open" aria-label="#102 TDD with AI: 10 of 11 Runs Failed a Test on a Case the Prompt Left Open, October 12, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-claude-code-permissions-masterclass" target="_blank" rel="noopener" class="m10" data-n="103" data-d="2026-10-12" data-t="Claude Code Permissions: Our Reading of the Docs Matched 388 of 389 Calls" aria-label="#103 Claude Code Permissions: Our Reading of the Docs Matched 388 of 389 Calls, October 12, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-ollama-vram-masterclass" target="_blank" rel="noopener" class="m10" data-n="104" data-d="2026-10-13" data-t="Ollama VRAM: A 14B Model Ran 21.58 tok/s at 4K Context and 8.85 at 32K" aria-label="#104 Ollama VRAM: A 14B Model Ran 21.58 tok/s at 4K Context and 8.85 at 32K, October 13, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-shopify-sidekick-masterclass" target="_blank" rel="noopener" class="m10" data-n="105" data-d="2026-10-14" data-t="Shopify Sidekick Theme Edits: 14 Listed, 14 Written, 5 in Shared Files" aria-label="#105 Shopify Sidekick Theme Edits: 14 Listed, 14 Written, 5 in Shared Files, October 14, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-multi-agent-coding-team-masterclass" target="_blank" rel="noopener" class="m10" data-n="106" data-d="2026-10-25" data-t="Multi-Agent Coding Team: 473 Landed, 50 Failed, One Game" aria-label="#106 Multi-Agent Coding Team: 473 Landed, 50 Failed, One Game, October 25, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-rebuild-live-site-with-ai-masterclass" target="_blank" rel="noopener" class="m10" data-n="107" data-d="2026-10-26" data-t="Rebuild a Live Site with AI: 161 Audit Items, 53 Gated Promotes, 0 Mismatches" aria-label="#107 Rebuild a Live Site with AI: 161 Audit Items, 53 Gated Promotes, 0 Mismatches, October 26, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-google-antigravity-tutorial-for-beginners-masterclass" target="_blank" rel="noopener" class="m11" data-n="108" data-d="2026-11-01" data-t="Google Antigravity Tutorial for Beginners: Set Up, Then Build an App and a Game" aria-label="#108 Google Antigravity Tutorial for Beginners: Set Up, Then Build an App and a Game, November 1, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-build-and-migrate-a-workstation-with-ai-masterclass" target="_blank" rel="noopener" class="m11" data-n="109" data-d="2026-11-11" data-t="Build and Migrate a Workstation with AI" aria-label="#109 Build and Migrate a Workstation with AI, November 11, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-gemini-4-hydrogen-masterclass" target="_blank" rel="noopener" class="m11" data-n="110" data-d="2026-11-15" data-t="Half Its Claims Held: Gemini 4 Hydrogen, Audited" aria-label="#110 Half Its Claims Held: Gemini 4 Hydrogen, Audited, November 15, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-gemini-4-argon-vs-hydrogen-masterclass" target="_blank" rel="noopener" class="m11" data-n="111" data-d="2026-11-15" data-t="Gemini 4 Argon vs Hydrogen: Same 10 Tasks, Measured" aria-label="#111 Gemini 4 Argon vs Hydrogen: Same 10 Tasks, Measured, November 15, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-google-antigravity-beginner-to-advanced-masterclass" target="_blank" rel="noopener" class="m11" data-n="112" data-d="2026-11-22" data-t="Google Antigravity Masterclass: Beginner to Advanced" aria-label="#112 Google Antigravity Masterclass: Beginner to Advanced, November 22, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-claude-duet-masterclass" target="_blank" rel="noopener" class="m11" data-n="113" data-d="2026-11-27" data-t="Claude Duet wrote its own class: 7 of 46 claims held" aria-label="#113 Claude Duet wrote its own class: 7 of 46 claims held, November 27, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-one-prompt-app-library-3-masterclass" target="_blank" rel="noopener" class="m11" data-n="114" data-d="2026-11-27" data-t="One-Prompt App Library 3.0: Two Team Builds Ran Unattended, 29 of 29 Hidden Checks Held" aria-label="#114 One-Prompt App Library 3.0: Two Team Builds Ran Unattended, 29 of 29 Hidden Checks Held, November 27, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-first-hour-building-with-ai" target="_blank" rel="noopener" class="m11" data-n="115" data-d="2026-11-28" data-t="Say It, See It, Share It: Your First Hour Building With AI" aria-label="#115 Say It, See It, Share It: Your First Hour Building With AI, November 28, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-ai-models-tokens-limits-plans" target="_blank" rel="noopener" class="m11" data-n="116" data-d="2026-11-28" data-t="What You're Paying For: Models, Tokens, Limits and Plans" aria-label="#116 What You're Paying For: Models, Tokens, Limits and Plans, November 28, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-first-claude-code-project" target="_blank" rel="noopener" class="m11" data-n="117" data-d="2026-11-28" data-t="Your First Claude Code Project: A Folder, a Plan, a Save Point and a Live Link" aria-label="#117 Your First Claude Code Project: A Folder, a Plan, a Save Point and a Live Link, November 28, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-speak-check-correct-agent-loop" target="_blank" rel="noopener" class="m11" data-n="118" data-d="2026-11-28" data-t="Speak, Check, Correct: The Beginner's Agent Loop in Claude Code" aria-label="#118 Speak, Check, Correct: The Beginner's Agent Loop in Claude Code, November 28, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-google-free-ai-toolkit" target="_blank" rel="noopener" class="m11" data-n="119" data-d="2026-11-28" data-t="Google's Free AI Toolkit: Research in the Gemini App, Build in AI Studio, Make in Flow" aria-label="#119 Google's Free AI Toolkit: Research in the Gemini App, Build in AI Studio, Make in Flow, November 28, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-motion-without-the-meter-masterclass" target="_blank" rel="noopener" class="m12" data-n="120" data-d="2026-12-05" data-t="Motion Without the Meter: Motion Graphics, Animation and Real Video Made With Code" aria-label="#120 Motion Without the Meter: Motion Graphics, Animation and Real Video Made With Code, December 5, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-reading-your-own-ai-usage" target="_blank" rel="noopener" class="m12" data-n="121" data-d="2026-12-06" data-t="Reading Your Own AI Usage: Build Your Own Token Receipt Page" aria-label="#121 Reading Your Own AI Usage: Build Your Own Token Receipt Page, December 6, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-build-an-ai-product-engine" target="_blank" rel="noopener" class="m12" data-n="122" data-d="2026-12-08" data-t="Build an AI Product Engine: NicheForge, Taken Apart" aria-label="#122 Build an AI Product Engine: NicheForge, Taken Apart, December 8, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-gemini-4-explained-which-google-ai-model" target="_blank" rel="noopener" class="m12" data-n="123" data-d="2026-12-12" data-t="Gemini 4 Explained: Which Google AI Model Should You Use?" aria-label="#123 Gemini 4 Explained: Which Google AI Model Should You Use?, December 12, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-claude-sonnet-5-6-masterclass" target="_blank" rel="noopener" class="m12" data-n="124" data-d="2026-12-21" data-t="Beat the Model: Six Jobs, You vs Claude Sonnet 5.6" aria-label="#124 Beat the Model: Six Jobs, You vs Claude Sonnet 5.6, December 21, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-claude-opus-5-6-masterclass" target="_blank" rel="noopener" class="m12" data-n="125" data-d="2026-12-21" data-t="The Workshop: Six Things Claude Opus 5.6 Can Do" aria-label="#125 The Workshop: Six Things Claude Opus 5.6 Can Do, December 21, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-gemini-helium-six-things" target="_blank" rel="noopener" class="m12" data-n="126" data-d="2026-12-22" data-t="Six Things Google’s Free Model Can Do: Gemini Helium" aria-label="#126 Six Things Google’s Free Model Can Do: Gemini Helium, December 22, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-gemini-neon-town-that-grows" target="_blank" rel="noopener" class="m12" data-n="127" data-d="2026-12-22" data-t="The Town That Grows: One Big Project with Gemini Neon" aria-label="#127 The Town That Grows: One Big Project with Gemini Neon, December 22, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-ollama-night-shift-masterclass" target="_blank" rel="noopener" class="m12" data-n="128" data-d="2026-12-23" data-t="The Night Shift: What Local AI Really Does Here, with Ollama" aria-label="#128 The Night Shift: What Local AI Really Does Here, with Ollama, December 23, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-local-picture-factory-masterclass" target="_blank" rel="noopener" class="m12" data-n="129" data-d="2026-12-23" data-t="The Picture Factory: Make AI Pictures on Your Own PC" aria-label="#129 The Picture Factory: Make AI Pictures on Your Own PC, December 23, 2026"></a></li>
+<li><a href="https://ddsboston.com/pages/dva-build-a-3d-hero-webgl-masterclass" target="_blank" rel="noopener" class="m12" data-n="130" data-d="2026-12-29" data-t="Build a 3D Hero with WebGL2: The Academy's Hall, Taken Apart" aria-label="#130 Build a 3D Hero with WebGL2: The Academy's Hall, Taken Apart, December 29, 2026"></a></li></ul>
+  <p class="cell-name" id="cell-name" aria-hidden="true">Point at a cell to see its class.</p>
+  <ol class="months" id="months"><li><h3>January</h3><p class="part">The power button</p><div><p>The year starts where 2025 ended: one shop, one page about last year, and a button to press.</p><p class="go-to"><a href="https://ddsboston.com/pages/how-i-built-my-shopify-store-with-claude-ai-the-2025-journey" target="_blank" rel="noopener">Last year's page</a>
+<a href="https://ddsboston.com/pages/agi-nexus-autonomous-digital-office-technical-whiteboard" target="_blank" rel="noopener">AGI Nexus class</a>
+<a href="https://ddsboston.com/pages/the-synthetic-director-autonomous-creative-agency-ai-case-study" target="_blank" rel="noopener">Synthetic Director</a>
+<a href="https://ddsboston.com/pages/one-prompt-app-library-for-shopify-store-owners" target="_blank" rel="noopener">50 apps for shop owners</a></p></div></li>
+<li><h3>February</h3><p class="part">The processor</p><div><p>The first AI that runs at home, with no cloud. It answers from my own machine.</p><p class="go-to"><a href="https://ddsboston.com/pages/dva-ollama-definitive-masterclass" target="_blank" rel="noopener">Ollama for Windows class</a>
+<a href="https://ddsboston.com/pages/atelier-os-multi-agent-ai-system-built-in-52-hours-design-delight-studio" target="_blank" rel="noopener">Atelier OS</a></p></div></li>
+<li><h3>March</h3><p class="part">The board</p><div><p>On March 22 SOP gets its first file. It is the program that now runs my studio. Everything later plugs into it.</p><p class="go-to"><a href="https://ddsboston.com/pages/robert-mccullock-professional-portfolio-2026" target="_blank" rel="noopener">What SOP does</a>
+<a href="https://ddsboston.com/pages/promptdj-ns-9000" target="_blank" rel="noopener">PromptDJ NS-9000</a></p></div></li>
+<li><h3>April</h3><p class="part">Storage</p><div><p>The Treasure Gazette starts, and 15 classes in one month need a place to live.</p><p class="go-to"><a href="https://treasure-gazette.ddsboston.com/" target="_blank" rel="noopener">Treasure Gazette</a>
+<a href="https://ddsboston.com/pages/dds-vibe-academy-all-classes" target="_blank" rel="noopener">Every class</a>
+<a href="https://ddsboston.com/pages/antigravity-multi-model-masterclass" target="_blank" rel="noopener">Multi-Model Orchestration</a>
+<a href="https://ddsboston.com/pages/ai-cost-engineering-masterclass" target="_blank" rel="noopener">AI Cost Engineering</a></p></div></li>
+<li><h3>May</h3><p class="part">Memory, first pair</p><div><p>24 classes in 31 days, the busiest month of the year. A newsletter for vibe coders starts, one issue every weekday.</p><p class="go-to"><a href="https://ddsboston.com/pages/dds-vibe-academy" target="_blank" rel="noopener">DDS Vibe Academy</a>
+<a href="https://ddsboston.com/blogs/vibe-code-academy" target="_blank" rel="noopener">Read the newsletter</a></p></div></li>
+<li><h3>June</h3><p class="part">The power supply</p><div><p>One rule now feeds everything: show the source, or write “not verified”.</p><p class="go-to"><a href="https://ddsboston.com/pages/robert-mccullock-professional-portfolio-2026" target="_blank" rel="noopener">The proof, line by line</a>
+<a href="https://ddsboston.com/pages/portfolio-ledger" target="_blank" rel="noopener">Every figure as data</a></p></div></li>
+<li><h3>July</h3><p class="part">Memory, second pair</p><div><p>Twelve classes in one month. Seven of them carry the same date, July 25.</p><p class="go-to"><a href="https://ddsboston.com/pages/dds-vibe-academy-all-classes" target="_blank" rel="noopener">Every class</a></p></div></li>
+<li><h3>August</h3><p class="part">Graphics card one</p><div><p>The games get their own home. You can play them right now.</p><p class="go-to"><a href="https://volthaven.ddsboston.com/" target="_blank" rel="noopener">VOLTHAVEN 64</a>
+<a href="https://dragonfly-crush2.ddsboston.com/" target="_blank" rel="noopener">Dragonfly Crush 2</a>
+<a href="https://games.ddsboston.com/" target="_blank" rel="noopener">All games</a>
+<a href="https://ddsboston.com/pages/dragonfly-crush-match-3-browser-game" target="_blank" rel="noopener">Dragonfly Crush</a></p></div></li>
+<li><h3>September</h3><p class="part">The cables</p><div><p>The Academy learns to check itself: every page, every link, before anyone sees it.</p><p class="go-to"><a href="https://ddsboston.com/pages/dds-vibe-academy" target="_blank" rel="noopener">DDS Vibe Academy</a>
+<a href="https://ddsboston.com/pages/robert-mccullock-professional-portfolio-2026" target="_blank" rel="noopener">My résumé, with receipts</a></p></div></li>
+<li><h3>October</h3><p class="part">Graphics card two</p><div><p>I join Claude for Startups. Velocity Nexus is built in 13 days.</p><p class="go-to"><a href="https://velocity.ddsboston.com/" target="_blank" rel="noopener">Velocity Nexus</a>
+<a href="https://shredder.ddsboston.com/" target="_blank" rel="noopener">Shredder</a></p></div></li>
+<li><h3>November</h3><p class="part">The cooler</p><div><p>I build the real PC, and the cooler goes in sideways. The AI photo checks pass it. People on the internet do not.</p><p class="go-to"><a href="https://ddsboston.com/pages/dva-build-and-migrate-a-workstation-with-ai-masterclass" target="_blank" rel="noopener">Build a PC with AI</a>
+<a href="https://ashaveth.ddsboston.com/" target="_blank" rel="noopener">ASHAVETH (18+)</a>
+<a href="https://ddsboston.com/pages/ad-check" target="_blank" rel="noopener">Ad Check</a>
+<a href="https://ddsboston.com/pages/dds-vibe-academy#start-here" target="_blank" rel="noopener">New to this? Start here</a></p></div></li>
+<li><h3>December</h3><p class="part">Lights and fans</p><div><p>SOP takes over the PC itself: every light, every fan. These patterns run on the real one.</p><p class="go-to"><a href="https://park-panic.ddsboston.com/" target="_blank" rel="noopener">Park Panic!</a>
+<a href="https://nibble-nitro-lab.ddsboston.com/" target="_blank" rel="noopener">Nibble Nitro Lab</a>
+<a href="https://low-tide-crew.ddsboston.com/" target="_blank" rel="noopener">Low Tide Crew</a>
+<a href="https://ddsboston.com/pages/dva-build-a-3d-hero-webgl-masterclass" target="_blank" rel="noopener">Build a 3D hero</a>
+<a href="https://ddsboston.com/pages/ai-token-receipts" target="_blank" rel="noopener">Token receipts</a>
+<a href="https://ddsboston.com/collections/new-arrivals" target="_blank" rel="noopener">New shirts and totes</a>
+<a href="https://designdelightstudio.com/" target="_blank" rel="noopener">DDS Lab</a></p></div></li>
+<li><h3>2027</h3><p class="part">The empty slot</p><div><p>In January I go back to college. The next part is still in the box.</p></div></li></ol>
+</section>
+
+<section class="broke" id="broke">
+  <h2>What broke</h2>
+  <article><p class="date">November</p><div><h3>The cooler was sideways</h3>
+    <p>AI checked every photo while I built the PC. It passed a cooler turned by 90 degrees, and an AI reply even explained why it had to sit that way. It didn’t. People commenting on my public post saw it, and they were right. <a href="https://ddsboston.com/pages/dva-build-and-migrate-a-workstation-with-ai-masterclass" target="_blank" rel="noopener">Read the correction</a></p></div></article>
+  <article><p class="date">October</p><div><h3>34 hours of silence</h3>
+    <p>SOP stopped writing on October 13, and nothing told me. I still can’t prove why. Now it starts by itself, and a watchdog looks every five minutes.</p></div></article>
+  <article><p class="date">August</p><div><h3>41 passes without proof</h3>
+    <p>My own audit found 41 claims marked “passed” with nothing behind them. I stopped building and wrote real checks instead. A check only counts here if it is able to fail.</p></div></article>
+  <article><p class="date">December</p><div><h3>Half a print</h3>
+    <p>A product video showed half of the design and passed all 22 checks. Every check had compared it with the same photo of a folded shirt. Now it is compared with a photo of the shirt lying open.</p></div></article>
+  <article><p class="date">December</p><div><h3>The villain nobody could hear</h3>
+    <p>The villain of Park Panic! got a new voice, and I heard nothing. His sound was switched off in the settings. With it on, I listened to the choices and picked the Velvet Showman. <a href="https://park-panic.ddsboston.com/" target="_blank" rel="noopener">Hear him</a></p></div></article>
+</section>
+
+<section class="ask" id="ask">
+  <h2>Ask the year</h2>
+  <p>The answers are counted from the 130 classes above, right here in your browser.</p>
+  <div class="qs" id="qs" role="group" aria-label="Questions"></div>
+  <div class="answer" id="answer" aria-live="polite"></div>
+  <p class="small">Dates are the ones on the class pages. A few early classes may carry the date of their page, not the day they were first written.</p>
+</section>
+
+<section class="yours" id="yours">
+  <h2>Build yours</h2>
+  <blockquote>“I’m using the tools that are available and I’m trying to teach people how to do this.”</blockquote>
+  <p>Your year has parts too. Fill in the months you remember, put them in the machine, and save it as one file you can open or share. What you type stays in this browser.</p>
+  <form id="form" autocomplete="off" hidden>
+    <label class="wide">Title<input id="y-title" maxlength="48" placeholder="My 2026"></label>
+    <div class="slots" id="slots" role="group" aria-label="Month"></div>
+    <label><span>What did you make in <b id="y-month">January</b>?</span><input id="y-part" maxlength="36" placeholder="My first website"></label>
+    <label>One sentence about it<textarea id="y-text" maxlength="150" rows="2" placeholder="It took three weekends and it still works."></textarea></label>
+    <label>Link, if it has one<input id="y-link" type="url" inputmode="url" maxlength="300" placeholder="https://"></label>
+    <div class="links"><button class="go" type="submit">Put it in the machine</button><button type="button" id="y-save">Save as one file</button><button type="button" id="y-back" hidden>Show my year again</button><button type="button" id="y-clear">Start over</button></div>
+    <p class="said" id="said" role="status"></p>
+  </form>
+  <details><summary>Can’t remember March? Let your computer remember</summary>
+    <p>If you write code, run this in a project folder. It lists what you did, month by month:</p>
+    <pre tabindex="0"><code>git log --since=2026-01-01 --until=2027-01-01 --date=format:%B --pretty="%ad: %s"</code></pre>
+    <p>If you use an AI assistant, give it the result with this prompt:</p>
+    <pre tabindex="0"><code>Here is my work log for 2026. For each month, give me the one thing
+that mattered most: a name of up to 36 characters and one sentence of
+up to 150. Use only what is in the log. Put the log line you used next
+to each answer. If a month has nothing, write "nothing found".</code></pre>
+    <p>Then check every line yourself. My cooler is the reason why.</p>
+  </details>
+</section>
+
+<section class="how" id="how">
+  <h2>How it was made</h2>
+  <p>Your own graphics chip draws the PC, live. The code uses plain WebGL2 and no library, and the whole machine is smaller than one phone photo. This page has no trackers.</p>
+  <p>I built it with Claude. I picked the idea, the stories and the look. Claude wrote the code and drafted the words from my records: work logs, class pages and my <a href="https://ddsboston.com/pages/robert-mccullock-professional-portfolio-2026" target="_blank" rel="noopener">résumé, where every number opens its receipt</a>.</p>
+  <p>The months are a picture of the year. The real PC was built in November, and the moving air is a drawing, not a measurement.</p>
+  <p class="back"><a href="#machine">Back to the machine</a></p>
+</section>
 </main>
-<script type="module" src="src/main.js"></script>
+<template id="stage-copy"><div class="stage" id="machine">
+  
+  <canvas id="pc" role="img" aria-label="A 3D model of my PC. The dial below adds one part for every month."></canvas>
+  <section class="copy" aria-live="polite">
+    <p class="when" id="when">2026</p>
+    <h1 id="head">My 2026 is a PC you can open</h1>
+    <p class="txt" id="txt">Every month added one part. Press the button.</p>
+    <div class="links" id="links"><button class="go" type="button">Power on</button></div>
+  </section>
+  <p class="count" id="count" hidden><b>0</b> <span>classes so far</span></p>
+  <nav class="rail" aria-label="Months of the year">
+    <input id="dial" type="range" min="0" max="13" step="1" value="0" aria-label="Month" aria-valuetext="Before the year">
+    <ol id="ticks" aria-hidden="true"></ol>
+  </nav>
+</div></template>
+<script type="application/json" id="year">{"title":"My 2026 is a PC you can open","months":[{"key":"Jan","part":"The power button","classes":14,"text":"The year starts where 2025 ended: one shop, one page about last year, and a button to press.","links":[["Last year's page","https://ddsboston.com/pages/how-i-built-my-shopify-store-with-claude-ai-the-2025-journey"],["AGI Nexus class","https://ddsboston.com/pages/agi-nexus-autonomous-digital-office-technical-whiteboard"]],"more":[["Synthetic Director","https://ddsboston.com/pages/the-synthetic-director-autonomous-creative-agency-ai-case-study"],["50 apps for shop owners","https://ddsboston.com/pages/one-prompt-app-library-for-shopify-store-owners"]]},{"key":"Feb","part":"The processor","classes":18,"text":"The first AI that runs at home, with no cloud. It answers from my own machine.","links":[["Ollama for Windows class","https://ddsboston.com/pages/dva-ollama-definitive-masterclass"]],"more":[["Atelier OS","https://ddsboston.com/pages/atelier-os-multi-agent-ai-system-built-in-52-hours-design-delight-studio"]]},{"key":"Mar","part":"The board","classes":20,"text":"On March 22 SOP gets its first file. It is the program that now runs my studio. Everything later plugs into it.","links":[["What SOP does","https://ddsboston.com/pages/robert-mccullock-professional-portfolio-2026"],["PromptDJ NS-9000","https://ddsboston.com/pages/promptdj-ns-9000"]]},{"key":"Apr","part":"Storage","classes":35,"text":"The Treasure Gazette starts, and 15 classes in one month need a place to live.","links":[["Treasure Gazette","https://treasure-gazette.ddsboston.com/"],["Every class","https://ddsboston.com/pages/dds-vibe-academy-all-classes"]],"more":[["Multi-Model Orchestration","https://ddsboston.com/pages/antigravity-multi-model-masterclass"],["AI Cost Engineering","https://ddsboston.com/pages/ai-cost-engineering-masterclass"]]},{"key":"May","part":"Memory, first pair","classes":59,"text":"24 classes in 31 days, the busiest month of the year. A newsletter for vibe coders starts, one issue every weekday.","links":[["DDS Vibe Academy","https://ddsboston.com/pages/dds-vibe-academy"],["Read the newsletter","https://ddsboston.com/blogs/vibe-code-academy"]]},{"key":"Jun","part":"The power supply","classes":66,"text":"One rule now feeds everything: show the source, or write “not verified”.","links":[["The proof, line by line","https://ddsboston.com/pages/robert-mccullock-professional-portfolio-2026"]],"more":[["Every figure as data","https://ddsboston.com/pages/portfolio-ledger"]]},{"key":"Jul","part":"Memory, second pair","classes":78,"text":"Twelve classes in one month. Seven of them carry the same date, July 25.","links":[["Every class","https://ddsboston.com/pages/dds-vibe-academy-all-classes"]]},{"key":"Aug","part":"Graphics card one","classes":86,"text":"The games get their own home. You can play them right now.","links":[["VOLTHAVEN 64","https://volthaven.ddsboston.com/"],["Dragonfly Crush 2","https://dragonfly-crush2.ddsboston.com/"],["All games","https://games.ddsboston.com/"]],"more":[["Dragonfly Crush","https://ddsboston.com/pages/dragonfly-crush-match-3-browser-game"]]},{"key":"Sep","part":"The cables","classes":95,"text":"The Academy learns to check itself: every page, every link, before anyone sees it.","links":[["DDS Vibe Academy","https://ddsboston.com/pages/dds-vibe-academy"]],"more":[["My résumé, with receipts","https://ddsboston.com/pages/robert-mccullock-professional-portfolio-2026"]]},{"key":"Oct","part":"Graphics card two","classes":107,"text":"I join Claude for Startups. Velocity Nexus is built in 13 days.","links":[["Velocity Nexus","https://velocity.ddsboston.com/"],["Shredder","https://shredder.ddsboston.com/"]],"dark":{"part":"34 hours of silence","text":"October 13. SOP stops writing. Nobody is watching, so nobody notices.","button":"Wake it up","after":"Back on. Five days later I set SOP to start by itself, and in November a watchdog joins that looks every five minutes."}},{"key":"Nov","part":"The cooler","classes":119,"text":"I build the real PC, and the cooler goes in sideways. The AI photo checks pass it. People on the internet do not.","links":[["Build a PC with AI","https://ddsboston.com/pages/dva-build-and-migrate-a-workstation-with-ai-masterclass"]],"more":[["ASHAVETH (18+)","https://ashaveth.ddsboston.com/"],["Ad Check","https://ddsboston.com/pages/ad-check"],["New to this? Start here","https://ddsboston.com/pages/dds-vibe-academy#start-here"]],"cooler":{"button":"Turn the cooler","after":"Turned. The air now goes straight through to the back. Nobody had asked the AI which way the air flows."}},{"key":"Dec","part":"Lights and fans","classes":130,"text":"SOP takes over the PC itself: every light, every fan. These patterns run on the real one.","links":[["Park Panic!","https://park-panic.ddsboston.com/"],["Nibble Nitro Lab","https://nibble-nitro-lab.ddsboston.com/"],["Low Tide Crew","https://low-tide-crew.ddsboston.com/"],["Build a 3D hero","https://ddsboston.com/pages/dva-build-a-3d-hero-webgl-masterclass"]],"more":[["Token receipts","https://ddsboston.com/pages/ai-token-receipts"],["New shirts and totes","https://ddsboston.com/collections/new-arrivals"],["DDS Lab","https://designdelightstudio.com/"]]},{"key":"2027","part":"The empty slot","classes":130,"text":"In January I go back to college. The next part is still in the box.","links":[]}]}</script>
+<script type="module" src="dist/machine.js" id="engine"></script>
+<script type="module" src="src/page.js"></script>
 </body>
 </html>

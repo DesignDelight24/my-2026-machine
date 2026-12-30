@@ -14,6 +14,15 @@ const AX_X = new Float32Array([0, 0, -1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1])
 const invert = (m) => { const a = Array.from(m), n = 4, I = Array.from(id()); const M = [0, 1, 2, 3].map((r) => [0, 1, 2, 3].map((c) => a[c * 4 + r]).concat([0, 1, 2, 3].map((c) => I[c * 4 + r])));
   for (let i = 0; i < n; i++) { let p = i; for (let r = i; r < n; r++) if (Math.abs(M[r][i]) > Math.abs(M[p][i])) p = r; [M[i], M[p]] = [M[p], M[i]]; const d = M[i][i]; M[i] = M[i].map((v) => v / d); for (let r = 0; r < n; r++) if (r !== i) { const f = M[r][i]; M[r] = M[r].map((v, k) => v - f * M[i][k]); } }
   const o = new Float32Array(16); for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) o[c * 4 + r] = M[r][c + 4]; return o; };
+// Air in November: [crooked cooler, straight cooler]. A drawing of the direction, not a measurement.
+function air() {
+  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647), sets = [[], []];
+  const line = (set, pts) => { let d = rnd() * 3, prev = null; for (const p of pts) { if (prev) { const n = d + Math.hypot(p[0] - prev[0], p[1] - prev[1], p[2] - prev[2]) * 0.16; sets[set].push(...prev, d, ...p, n); d = n; } prev = p; } };
+  const curve = (f, n = 26) => Array.from({ length: n + 1 }, (_, k) => f(k / n));
+  for (let k = 0; k < 44; k++) { const y = 26.4 + rnd() * 11.6, z = -3 + rnd() * 11, w = rnd() * 6, s = 1.2 + rnd() * 2.4; line(1, curve((u) => { const x = 39 - u * 47, far = Math.max(0, (x - 21) / 18); return [x, y + Math.sin(w + u * 7) * 0.5 * far * s + (y - 32) * far * 0.35, z + Math.cos(w + u * 6) * 0.35 * far * s]; })); }
+  for (let k = 0; k < 44; k++) { const x = 8.8 + rnd() * 11.4, z = -2.6 + rnd() * 10.4, up = k % 2, w = rnd() * 6, side = x > 14.5 ? 1 : -1; line(0, curve((u) => { const e = Math.max(0, u - 0.55) / 0.45; return [x + Math.sin(w + u * 5) * 0.5 + side * e * e * 7, up ? 33 + 12.6 * Math.sin(Math.min(1, u * 1.45) * 1.57) - e * e * 2 : 31.5 - 8.2 * Math.sin(Math.min(1, u * 1.45) * 1.57) + e * e * 1.4, z + e * 1.5]; })); }
+  return sets;
+}
 const ease = (t) => 1 - Math.pow(1 - t, 3);
 const nrm = (v) => { const l = Math.hypot(...v); return v.map((x) => x / l); };
 
@@ -24,7 +33,7 @@ export class Machine {
     if (!gl) throw new Error('no webgl2');
     this.hdr = !!gl.getExtension('EXT_color_buffer_float') || !!gl.getExtension('EXT_color_buffer_half_float');
     gl.getExtension('OES_texture_float_linear');
-    this.lights = new Lights(); this.yaw = 0.5; this.pitch = 0.13; this.zoom = 1; this.ty = this.yaw; this.tp = this.pitch; this.shift = [0, 0]; this.tshift = [0, 0]; this.spin = 0; this.time = 0; this.fanSpeed = 0; this.tilt = 0; this.tiltT = 0; this.glass = 1; this.glassT = 1; this.exp = 1; this.expT = 1; this.scale = 1; this.slow = 0;
+    this.lights = new Lights(); this.yaw = 0.5; this.pitch = 0.13; this.zoom = 1; this.ty = this.yaw; this.tp = this.pitch; this.shift = [0, 0]; this.tshift = [0, 0]; this.spin = 0; this.time = 0; this.fanSpeed = 0; this.tilt = 0; this.tiltT = 0; this.glass = 1; this.glassT = 1; this.air = 0; this.airT = 0; this.exp = 1; this.expT = 1; this.scale = 1; this.slow = 0;
     this.level = new Array(GROUPS).fill(0); this.levelT = new Array(GROUPS).fill(0); this.tint = new Array(GROUPS).fill(null); this.keyT = this.key = 0.5;
     this.build(); this.resize();
   }
@@ -50,6 +59,7 @@ export class Machine {
     [[3, 0], [3, 3], [2, 6], [3, 8], [4, 11]].forEach(([n, o], k) => { gl.enableVertexAttribArray(k); gl.vertexAttribPointer(k, n, gl.FLOAT, false, STRIDE * 4, o * 4); });
     // outlines of parts that are still to come
     const ln = []; for (const p of this.parts) if (p.box) { const [x0, y0, z0, x1, y1, z1] = p.box; p.lf = ln.length / 4; const c = [[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0], [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]]; for (const [i, j] of [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]]) ln.push(...c[i], 0, ...c[j], Math.hypot(...c[i].map((q, k) => q - c[j][k]))); p.lc = ln.length / 4 - p.lf; }
+    this.airRange = air().map((v) => { const first = ln.length / 4; for (const x of v) ln.push(x); return [first, v.length / 4]; });
     this.lvao = gl.createVertexArray(); gl.bindVertexArray(this.lvao); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(ln), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 16, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 1, gl.FLOAT, false, 16, 12);
     this.evao = gl.createVertexArray();
     // textures
@@ -123,11 +133,11 @@ export class Machine {
   }
   pass(P, to, set) { const gl = this.gl; gl.bindFramebuffer(gl.FRAMEBUFFER, to ? to.fb : null); gl.viewport(0, 0, to ? to.w : this.w, to ? to.h : this.h); gl.useProgram(P.p); set(P.u); gl.drawArrays(gl.TRIANGLES, 0, 3); }
   step(dt) {
-    const k = 1 - Math.exp(-dt * 5), s = 1 - Math.exp(-dt * 2.6); this.time += dt; this.yaw += (this.ty - this.yaw) * k; this.pitch += (this.tp - this.pitch) * k; this.tilt += (this.tiltT - this.tilt) * k; this.glass += (this.glassT - this.glass) * s; this.exp += (this.expT - this.exp) * s; this.key += (this.keyT - this.key) * s;
+    const k = 1 - Math.exp(-dt * 5), s = 1 - Math.exp(-dt * 2.6); this.time += dt; this.yaw += (this.ty - this.yaw) * k; this.pitch += (this.tp - this.pitch) * k; this.tilt += (this.tiltT - this.tilt) * k; this.glass += (this.glassT - this.glass) * s; this.air += ((this.by.cooler.t >= 1 ? this.airT : 0) - this.air) * s; this.exp += (this.expT - this.exp) * s; this.key += (this.keyT - this.key) * s;
     this.shift = this.shift.map((v, j) => v + (this.tshift[j] - v) * k); for (let g = 0; g < GROUPS; g++) this.level[g] += (this.levelT[g] - this.level[g]) * s; this.spin = (this.spin + dt * this.fanSpeed) % (TAU * 100);
     for (const p of this.parts) { if (p.always || p.never) continue; if (p.on && p.t < 1) { p.t = Math.min(1, p.t + dt / 0.95); if (p.t >= 1) p.flash = 1; } else if (!p.on && p.t > 0) p.t = Math.max(0, p.t - dt / 0.5); p.flash = Math.max(0, p.flash - dt * 1.6); }
   }
-  settle() { this.yaw = this.ty; this.pitch = this.tp; this.tilt = this.tiltT; this.glass = this.glassT; this.exp = this.expT; this.key = this.keyT; this.shift = this.tshift.slice(); this.level = this.levelT.slice(); this.volLayer = 0; this.runVol(99); this.lights.blend = 1; for (const p of this.parts) if (!p.always && !p.never) { p.t = p.on ? 1 : 0; p.flash = 0; } }
+  settle() { this.yaw = this.ty; this.pitch = this.tp; this.tilt = this.tiltT; this.glass = this.glassT; this.air = this.airT; this.exp = this.expT; this.key = this.keyT; this.shift = this.tshift.slice(); this.level = this.levelT.slice(); this.volLayer = 0; this.runVol(99); this.lights.blend = 1; for (const p of this.parts) if (!p.always && !p.never) { p.t = p.on ? 1 : 0; p.flash = 0; } }
   draw(dt) {
     const gl = this.gl; this.step(dt); this.lights.tick(this.time, dt, this.level, this.tint);
     const PW = [170, 130, 130, 105, 460, 460, 26, 0]; this.lc = new Float32Array(GROUPS * 3); this.lights.avg.forEach((c, g) => c.forEach((v, j) => (this.lc[g * 3 + j] = v * PW[g])));
@@ -139,6 +149,10 @@ export class Machine {
     // outlines
     gl.useProgram(this.P.line.p); gl.bindVertexArray(this.lvao); gl.uniformMatrix4fv(this.P.line.u.uVP, false, vp); gl.uniform1f(this.P.line.u.uTime, this.o.still ? 0 : this.time); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false);
     for (const p of this.parts) { if (!p.box) continue; const a = p.never ? this.nextGlow || 0 : (1 - Math.min(1, p.t * 1.4)) * (this.ghost ?? 1); if (a < 0.01) continue; const c = p.never ? [1.6, 0.9, 0.25] : [0.05, 0.16, 0.26]; gl.uniform3f(this.P.line.u.uC, ...c); gl.uniform1f(this.P.line.u.uA, a); gl.drawArrays(gl.LINES, p.lf, p.lc); }
+    if (this.air > 0.02) { // the two sets fade over while the cooler turns
+      const u = this.P.line.u; gl.uniform1f(u.uTime, (this.o.still ? 0.4 : this.time) * 13);
+      [[Math.max(0, this.tilt * 2 - 1), [1.0, 0.34, 0.06]], [Math.max(0, 1 - this.tilt * 2), [0.12, 0.5, 1.0]]].forEach(([a, c], k) => { if (a < 0.02) return; gl.uniform3f(u.uC, ...c); gl.uniform1f(u.uA, a * this.air * 1.15); gl.drawArrays(gl.LINES, ...this.airRange[k]); });
+    }
     if (this.glass > 0.004) { const G = this.P.glass; gl.useProgram(G.p); gl.bindVertexArray(this.vao); gl.uniformMatrix4fv(G.u.uVP, false, vp); gl.uniformMatrix4fv(G.u.uM, false, move(-(1 - this.glass) * 30, 0, (1 - this.glass) * 6)); gl.uniform3f(G.u.uEye, ...this.eye); gl.uniform3fv(G.u.uKeyC, [0.5, 0.66, 1].map((v) => v * Math.max(0.35, this.key))); gl.uniform1f(G.u.uGA, Math.min(1, this.glass * 1.02)); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.drawElements(gl.TRIANGLES, this.pane.count, gl.UNSIGNED_INT, this.pane.first * 4); }
     gl.disable(gl.BLEND); gl.depthMask(true);
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER, this.ms.fb); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, this.sc.fb); gl.blitFramebuffer(0, 0, this.w, this.h, 0, 0, this.w, this.h, gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT, gl.NEAREST);

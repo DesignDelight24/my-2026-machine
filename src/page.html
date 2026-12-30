@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My 2026 is a PC you can open</title>
+<meta name="description" content="130 classes, nine games and a home-built PC: my 2026 as a machine you can open, month by month.">
+<meta name="theme-color" content="#030407">
+<link rel="icon" href="data:,">
+<link rel="preload" as="image" href="media/still-0.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="src/style.css">
+<noscript><style>.rail,.go,#txt{display:none!important}</style></noscript>
+</head>
+<body data-month="0">
+<main>
+<!--stage-->
+<div class="stage" id="machine">
+  <img id="still" src="media/still-0.webp" data-stills="media/still-{n}.webp" width="900" height="900" alt="">
+  <canvas id="pc" role="img" aria-label="A 3D model of my PC. The dial below adds one part for every month."></canvas>
+  <section class="copy" aria-live="polite">
+    <p class="when" id="when">2026</p>
+    <h1 id="head">My 2026 is a PC you can open</h1>
+    <p class="txt" id="txt">Every month added one part. Press the button.</p>
+    <div class="links" id="links"><button class="go" type="button">Power on</button><a class="quiet" href="#list">Read it as a list</a></div>
+  </section>
+  <p class="count" id="count" hidden><b>0</b> <span>classes so far</span></p>
+  <nav class="rail" aria-label="Months of the year">
+    <input id="dial" type="range" min="0" max="13" step="1" value="0" aria-label="Month" aria-valuetext="Before the year">
+    <ol id="ticks" aria-hidden="true"></ol>
+  </nav>
+</div>
+<!--/stage-->
+
+<section class="real" id="real">
+  <figure>
+    <video id="film" src="media/lights.mp4" poster="media/lights.webp" width="720" height="900" muted loop playsinline preload="none" aria-label="My real PC with the rainbow lights, filmed in slow motion"></video>
+    <button id="play" type="button" hidden>Pause</button>
+  </figure>
+  <div>
+    <h2>And this is the real one</h2>
+    <p>The model above copies this PC. Its lights and fans are set by SOP, the program I started in March: 15 light patterns, and a processor fan that went from 1,194 to 1,520 turns a minute when SOP asked.</p>
+    <p>If SOP goes quiet for five seconds, the PC takes its fans back by itself.</p>
+    <p class="small">Filmed on December 30 with the rainbow pattern, in slow motion.</p>
+  </div>
+</section>
+
+<section class="games" id="games">
+  <h2>Nine games, one click each</h2>
+  <ul>
+    <li><a href="https://park-panic.ddsboston.com/" target="_blank" rel="noopener"><img src="media/games/parkpanic.webp" width="560" height="294" loading="lazy" decoding="async" alt=""><b>Park Panic!</b><span>24 rides, one rude AI host</span></a></li>
+    <li><a href="https://nibble-nitro-lab.ddsboston.com/" target="_blank" rel="noopener"><img src="media/games/nnlab.webp" width="560" height="294" loading="lazy" decoding="async" alt=""><b>Nibble Nitro Lab</b><span>Kart racing across giant kitchens</span></a></li>
+    <li><a href="https://low-tide-crew.ddsboston.com/" target="_blank" rel="noopener"><img src="media/games/lowtide.webp" width="560" height="294" loading="lazy" decoding="async" alt=""><b>Low Tide Crew</b><span>Move the tide, find seven friends</span></a></li>
+    <li><a href="https://velocity.ddsboston.com/" target="_blank" rel="noopener"><img src="media/games/vn.webp" width="560" height="294" loading="lazy" decoding="async" alt=""><b>Velocity Nexus</b><span>Eight circuits, ghost laps to share</span></a></li>
+    <li><a href="https://volthaven.ddsboston.com/" target="_blank" rel="noopener"><img src="media/games/vh64.webp" width="560" height="294" loading="lazy" decoding="async" alt=""><b>VOLTHAVEN 64</b><span>A 3D platformer with 17 bosses</span></a></li>
+    <li><a href="https://shredder.ddsboston.com/" target="_blank" rel="noopener"><img src="media/games/shr.webp" width="560" height="294" loading="lazy" decoding="async" alt=""><b>Shredder</b><span>Jigsaws of 24 metal tour posters</span></a></li>
+    <li><a href="https://dragonfly-crush2.ddsboston.com/" target="_blank" rel="noopener"><img src="media/games/dc2.webp" width="560" height="294" loading="lazy" decoding="async" alt=""><b>Dragonfly Crush 2</b><span>100 levels in a garden that follows your clock</span></a></li>
+    <li><a href="https://ddsboston.com/pages/dragonfly-crush-match-3-browser-game" target="_blank" rel="noopener"><img src="media/games/dc1.webp" width="560" height="294" loading="lazy" decoding="async" alt=""><b>Dragonfly Crush</b><span>50 levels, the one that came first</span></a></li>
+    <li><a href="https://ashaveth.ddsboston.com/" target="_blank" rel="noopener"><img src="media/games/ash.webp" width="560" height="294" loading="lazy" decoding="async" alt=""><b>ASHAVETH</b><span>Dark fantasy, played day by day. 18+</span></a></li>
+  </ul>
+</section>
+
+<section class="list" id="list">
+  <h2>The year as a list</h2>
+  <p>130 classes, one memory cell each. Every cell opens its class.</p>
+  <p class="skip"><a href="#months">Skip the 130 cells</a></p>
+  <ul class="cells" id="cells">{{CELLS}}</ul>
+  <p class="cell-name" id="cell-name" aria-hidden="true">Point at a cell to see its class.</p>
+  <ol class="months" id="months">{{MONTHS}}</ol>
+</section>
+
+<section class="broke" id="broke">
+  <h2>What broke</h2>
+  <article><p class="date">November</p><div><h3>The cooler was sideways</h3>
+    <p>AI checked every photo while I built the PC. It passed a cooler turned by 90 degrees, and an AI reply even explained why it had to sit that way. It didn’t. People commenting on my public post saw it, and they were right. <a href="https://ddsboston.com/pages/dva-build-and-migrate-a-workstation-with-ai-masterclass" target="_blank" rel="noopener">Read the correction</a></p></div></article>
+  <article><p class="date">October</p><div><h3>34 hours of silence</h3>
+    <p>SOP stopped writing on October 13, and nothing told me. I still can’t prove why. Now it starts by itself, and a watchdog looks every five minutes.</p></div></article>
+  <article><p class="date">August</p><div><h3>41 passes without proof</h3>
+    <p>My own audit found 41 claims marked “passed” with nothing behind them. I stopped building and wrote real checks instead. A check only counts here if it is able to fail.</p></div></article>
+  <article><p class="date">December</p><div><h3>Half a print</h3>
+    <p>A product video showed half of the design and passed all 22 checks. Every check had compared it with the same photo of a folded shirt. Now it is compared with a photo of the shirt lying open.</p></div></article>
+  <article><p class="date">December</p><div><h3>The villain nobody could hear</h3>
+    <p>The villain of Park Panic! got a new voice, and I heard nothing. His sound was switched off in the settings. With it on, I listened to the choices and picked the Velvet Showman. <a href="https://park-panic.ddsboston.com/" target="_blank" rel="noopener">Hear him</a></p></div></article>
+</section>
+
+<section class="ask" id="ask">
+  <h2>Ask the year</h2>
+  <p>The answers are counted from the 130 classes above, right here in your browser.</p>
+  <div class="qs" id="qs" role="group" aria-label="Questions"></div>
+  <div class="answer" id="answer" aria-live="polite"></div>
+  <p class="small">Dates are the ones on the class pages. A few early classes may carry the date of their page, not the day they were first written.</p>
+</section>
+
+<section class="yours" id="yours">
+  <h2>Build yours</h2>
+  <blockquote>“I’m using the tools that are available and I’m trying to teach people how to do this.”</blockquote>
+  <p>Your year has parts too. Fill in the months you remember, put them in the machine, and save it as one file you can open or share. What you type stays in this browser.</p>
+  <form id="form" autocomplete="off" hidden>
+    <label class="wide">Title<input id="y-title" maxlength="48" placeholder="My 2026"></label>
+    <div class="slots" id="slots" role="group" aria-label="Month"></div>
+    <label><span>What did you make in <b id="y-month">January</b>?</span><input id="y-part" maxlength="36" placeholder="My first website"></label>
+    <label>One sentence about it<textarea id="y-text" maxlength="150" rows="2" placeholder="It took three weekends and it still works."></textarea></label>
+    <label>Link, if it has one<input id="y-link" type="url" inputmode="url" maxlength="300" placeholder="https://"></label>
+    <div class="links"><button class="go" type="submit">Put it in the machine</button><button type="button" id="y-save">Save as one file</button><button type="button" id="y-back" hidden>Show my year again</button><button type="button" id="y-clear">Start over</button></div>
+    <p class="said" id="said" role="status"></p>
+  </form>
+  <details><summary>Can’t remember March? Let your computer remember</summary>
+    <p>If you write code, run this in a project folder. It lists what you did, month by month:</p>
+    <pre tabindex="0"><code>git log --since=2026-01-01 --until=2027-01-01 --date=format:%B --pretty="%ad: %s"</code></pre>
+    <p>If you use an AI assistant, give it the result with this prompt:</p>
+    <pre tabindex="0"><code>Here is my work log for 2026. For each month, give me the one thing
+that mattered most: a name of up to 36 characters and one sentence of
+up to 150. Use only what is in the log. Put the log line you used next
+to each answer. If a month has nothing, write "nothing found".</code></pre>
+    <p>Then check every line yourself. My cooler is the reason why.</p>
+  </details>
+</section>
+
+<section class="how" id="how">
+  <h2>How it was made</h2>
+  <p>Your own graphics chip draws the PC, live. The code uses plain WebGL2 and no library, and the whole machine is smaller than one phone photo. This page has no trackers.</p>
+  <p>I built it with Claude. I picked the idea, the stories and the look. Claude wrote the code and drafted the words from my records: work logs, class pages and my <a href="https://ddsboston.com/pages/robert-mccullock-professional-portfolio-2026" target="_blank" rel="noopener">résumé, where every number opens its receipt</a>.</p>
+  <p>The months are a picture of the year. The real PC was built in November, and the moving air is a drawing, not a measurement.</p>
+  <p class="back"><a href="#machine">Back to the machine</a></p>
+</section>
+</main>
+<script type="application/json" id="year">{{YEAR}}</script>
+<script type="module" src="dist/machine.js" id="engine"></script>
+<script type="module" src="src/page.js"></script>
+</body>
+</html>
