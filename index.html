@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My 2026 is a PC you can open</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main class="stage" data-month="0">
+  <canvas id="pc" aria-label="A 3D model of my PC. Drag to turn it."></canvas>
+  <section class="copy" aria-live="polite">
+    <p class="when" id="when">2026</p>
+    <h1 id="head">My 2026 is a PC you can open</h1>
+    <p class="txt" id="txt">Every month added one part. Press the button.</p>
+    <div class="links" id="links"><button class="go" id="power">Power on</button></div>
+  </section>
+  <p class="count" id="count" hidden><b>0</b> <span>classes so far</span></p>
+  <nav class="rail" aria-label="Months of 2026">
+    <input id="dial" type="range" min="0" max="13" step="1" value="0" aria-label="Month" aria-valuetext="Before the year">
+    <ol id="ticks" aria-hidden="true"></ol>
+  </nav>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

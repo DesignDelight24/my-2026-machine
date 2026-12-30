@@ -1,0 +1,18 @@
+{
+  "title": "My 2026 is a PC you can open",
+  "months": [
+    { "key": "Jan", "part": "The power button", "classes": 14, "text": "The year starts where 2025 ended: one shop, one page about last year, and a button to press.", "links": [["Last year's page", "https://ddsboston.com/pages/how-i-built-my-shopify-store-with-claude-ai-the-2025-journey"], ["PromptDJ NS-9000", "https://ddsboston.com/pages/promptdj-ns-9000"]] },
+    { "key": "Feb", "part": "The processor", "classes": 18, "text": "The first AI that runs at home, with no cloud. It answers from my own machine.", "links": [["Ollama for Windows class", "https://ddsboston.com/pages/dva-ollama-definitive-masterclass"]] },
+    { "key": "Mar", "part": "The board", "classes": 20, "text": "On March 22 SOP gets its first file. It is the program that now runs my studio. Everything later plugs into it.", "links": [["What SOP does", "https://ddsboston.com/pages/robert-mccullock-professional-portfolio-2026"]] },
+    { "key": "Apr", "part": "Storage", "classes": 35, "text": "The Treasure Gazette starts, and 15 classes in one month need a place to live.", "links": [["Treasure Gazette", "https://treasure-gazette.ddsboston.com/"], ["Every class", "https://ddsboston.com/pages/dds-vibe-academy-all-classes"]] },
+    { "key": "May", "part": "Memory, first pair", "classes": 59, "text": "24 classes in 31 days. The busiest month of the year.", "links": [["DDS Vibe Academy", "https://ddsboston.com/pages/dds-vibe-academy"]] },
+    { "key": "Jun", "part": "The power supply", "classes": 66, "text": "One rule now feeds everything: show the source, or write \"not verified\".", "links": [["The proof, line by line", "https://ddsboston.com/pages/robert-mccullock-professional-portfolio-2026"]] },
+    { "key": "Jul", "part": "Memory, second pair", "classes": 78, "text": "Eight classes go out on a single day, July 25.", "links": [["Every class", "https://ddsboston.com/pages/dds-vibe-academy-all-classes"]] },
+    { "key": "Aug", "part": "Graphics card one", "classes": 86, "text": "The games get their own home. You can play them right now.", "links": [["VOLTHAVEN 64", "https://volthaven.ddsboston.com/"], ["Dragonfly Crush 2", "https://dragonfly-crush2.ddsboston.com/"], ["All games", "https://games.ddsboston.com/"]] },
+    { "key": "Sep", "part": "The cables", "classes": 95, "text": "The Academy learns to check itself: every page, every link, before anyone sees it.", "links": [["DDS Vibe Academy", "https://ddsboston.com/pages/dds-vibe-academy"]] },
+    { "key": "Oct", "part": "Graphics card two", "classes": 107, "text": "We join Claude for Startups. Velocity Nexus is built in 13 days. Then everything goes silent for 34 hours, and nobody notices.", "links": [["Velocity Nexus", "https://velocity.ddsboston.com/"]] },
+    { "key": "Nov", "part": "The cooler", "classes": 119, "cooler": true, "text": "I build the real PC and mount the cooler sideways. The AI photo checks pass it. People on the internet do not.", "links": [["Build a PC with AI", "https://ddsboston.com/pages/dva-build-and-migrate-a-workstation-with-ai-masterclass"]] },
+    { "key": "Dec", "part": "Lights and fans", "classes": 130, "text": "SOP takes over the PC itself: every light, every fan. These patterns run on the real one.", "links": [["Park Panic", "https://park-panic.ddsboston.com/"], ["Nibble Nitro Lab", "https://nibble-nitro-lab.ddsboston.com/"], ["Low Tide Crew", "https://low-tide-crew.ddsboston.com/"], ["Build a 3D hero", "https://ddsboston.com/pages/dva-build-a-3d-hero-webgl-masterclass"]] },
+    { "key": "2027", "part": "The empty slot", "classes": 130, "text": "In January I go back to college. The next part is still in the box.", "links": [] }
+  ]
+}

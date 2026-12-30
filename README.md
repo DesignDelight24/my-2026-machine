@@ -12,3 +12,13 @@ Status: started 2026-12-30 for the DEV New Year Challenge ("Build Your 2026 Arch
 
 ## How it was made
 Designed and directed by Robert McCullock. Written with Claude (Anthropic) as coding partner.
+
+## Run it
+Any static file server works, for example `npx serve .`, then open the address it prints. No build step, no library.
+
+## How the picture is made
+- Plain WebGL2, about 26,000 triangles, 78 KB of files.
+- `src/model.js` builds the PC from code, using photos and video of the real one.
+- `src/shaders.js` keeps the soft shadows of eight lights in a small 3D volume. It is recomputed on the graphics chip when a part goes in.
+- `src/lights.js` holds the light patterns. `src/year.json` holds the year.
+- `tools/` are my own test scripts. They use paths of my PC and need changes to run elsewhere.
