@@ -48,6 +48,12 @@ const cells = [...document.querySelectorAll('#cells a')], rows = cells.map((a) =
   ask(Object.keys(Q)[0]);
 }
 
+// ---- a Copy button for every prompt
+for (const pre of document.querySelectorAll('pre[data-copy]')) {
+  const b = el('button', 'copy-it', 'Copy the prompt'); b.type = 'button'; pre.before(b);
+  b.onclick = async () => { try { await navigator.clipboard.writeText(pre.textContent.trim()); b.textContent = 'Copied'; } catch { getSelection().selectAllChildren(pre); b.textContent = 'Marked. Now press Ctrl or Cmd and C'; } setTimeout(() => (b.textContent = 'Copy the prompt'), 2500); };
+}
+
 // ---- build yours: the typed year lives in this browser only
 {
   const KEY = 'my-year-machine', mine = JSON.parse($('#year').textContent), parts = mine.months.slice(0, 12), said = $('#said'), F = { part: $('#y-part'), text: $('#y-text'), link: $('#y-link') };
@@ -71,7 +77,7 @@ const cells = [...document.querySelectorAll('#cells a')], rows = cells.map((a) =
   $('#y-save').onclick = async () => {
     if (!ready()) return; said.textContent = 'Packing …';
     try {
-      const get = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(r.status); return r.text(); }, [js, css] = await Promise.all([get($('#engine').src), get(document.querySelector('link[rel=stylesheet]').href)]);
+      const get = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(r.status); return r.text(); }, [js, css] = await Promise.all([get($('#engine').src), $('#css') ? $('#css').textContent : get(document.querySelector('link[rel=stylesheet]').href)]);
       const y = make(), esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`), data = JSON.stringify(y).replace(/</g, '\\u003c'), body = $('#stage-copy').innerHTML;
       const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(y.title)}</title><link rel="icon" href="data:,"><style>${css}</style></head><body class="is-yours"><main>${body}</main><script type="application/json" id="year">${data}<\/script><script type="module">${js.replace(/<\/script/gi, '<\\/script')}<\/script></body></html>`;
       const a = el('a'); a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' })); a.download = 'my-2026-machine.html'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9000); said.textContent = 'Saved as my-2026-machine.html. Open it in any browser.';
