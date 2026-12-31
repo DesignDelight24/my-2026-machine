@@ -27,7 +27,7 @@ const cells = classes.map(([n, t, d, u]) => `<li><a href="${esc(u)}" target="_bl
 const months = year.months.map((m, k) => `<li><h3>${k < 12 ? FULL[k] : m.key}</h3><p class="part">${esc(m.part)}</p><div><p>${esc(m.text)}</p>${m.links.length ? `<p class="go-to">${[...m.links, ...(m.more || [])].map(link).join('\n')}</p>` : ''}</div></li>`).join('\n');
 let html = read('src/page.html');
 const stage = html.split('<!--stage-->')[1].split('<!--/stage-->')[0].replace(/<img id="still"[^>]*>/, '').replace(/<a class="quiet".*?<\/a>/, '').trim();
-html = html.replace('{{CELLS}}', () => cells).replace('{{MONTHS}}', () => months).replace('{{YEAR}}', () => JSON.stringify(year).replace(/</g, '\\u003c'));
+html = html.replace('{{CELLS}}', () => cells).replace('{{MONTHS}}', () => months).replace('{{YEAR}}', () => JSON.stringify(year).replace(/</g, '\\u003c')).replace('{{SNOW}}', () => JSON.stringify(JSON.parse(read('snowflake/results.json'))));
 html = html.replace('<script type="application/json" id="year">', () => `<template id="stage-copy">${stage}</template>\n<script type="application/json" id="year">`);
 if (html.includes('{{')) throw new Error('a placeholder is still open');
 fs.writeFileSync(path.join(ROOT, 'index.html'), html);

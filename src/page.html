@@ -83,7 +83,7 @@
 
 <section class="ask" id="ask">
   <h2>Ask the year</h2>
-  <p>The answers are counted from the 130 classes above, right here in your browser.</p>
+  <p>The first five answers are counted from the 130 classes above, right here in your browser. The last three come from Snowflake, a database: it went through the text of my class pages, and its answers are saved here.</p>
   <div class="qs" id="qs" role="group" aria-label="Questions"></div>
   <div class="answer" id="answer" aria-live="polite"></div>
   <p class="small">Dates are the ones on the class pages. A few early classes may carry the date of their page, not the day they were first written.</p>
@@ -120,6 +120,7 @@
 </section>
 </main>
 <script type="application/json" id="year">{{YEAR}}</script>
+<script type="application/json" id="snow">{{SNOW}}</script>
 <script type="module" src="dist/machine.js" id="engine"></script>
 <script type="module" src="src/page.js"></script>
 </body>

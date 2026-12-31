@@ -37,12 +37,17 @@ const cells = [...document.querySelectorAll('#cells a')], rows = cells.map((a) =
     'Which weekday do I publish on?': () => { const W = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], b = tally(Y, (r) => W[(day(r.date).getUTCDay() + 6) % 7], W), x = best(b), end = b[5][1] + b[6][1]; return [`${x[0]}, with ${x[1]} classes. ${end} came out on a weekend.`, b]; },
     'What was the longest break?': () => { const d = [...new Set(Y.map((r) => r.date))].sort(); const g = d.slice(1).map((x, k) => [d[k], x, Math.round((day(x) - day(d[k])) / 864e5)]).sort((a, b) => b[2] - a[2]).slice(0, 5); return [`${g[0][2]} days, from ${nice(g[0][0])} to ${nice(g[0][1])}.`, g.map((x) => [`${nice(x[0])} to ${nice(x[1])}`, x[2]])]; },
     'How many on one day?': () => { const m = new Map(); for (const r of Y) m.set(r.date, (m.get(r.date) || 0) + 1); const b = [...m].sort((a, c) => c[1] - a[1]).slice(0, 5); return [`Up to ${b[0][1]}. That many classes are dated ${nice(b[0][0])}.`, b.map((x) => [nice(x[0]), x[1]])]; },
-  };
+    // the next three were asked in Snowflake; the page only shows what it answered
+    'Which words belong to each month?': () => { const by = Object.fromEntries(SNOW.months), first = (m) => by[m].split(',')[0]; return [`January’s word is “${first('2026-01')}”. September’s is “${first('2026-09')}”.`, MONTHS.map((n, k) => [n, by[`2026-${String(k + 1).padStart(2, '0')}`] || 'left out: its two classes share their pages with others']), 'Words that many classes of a month use and classes of other months mostly don’t. Pages change, and these are the words of December 31. ' + READ]; },
+    'Which two classes are twins?': () => { const t = (n) => rows.find((r) => r.n === n).title.split(':')[0], [a, b] = SNOW.twins[0]; return [`“${t(a)}” and “${t(b)}”.`, SNOW.twins.map((x) => [`#${x[0]} and #${x[1]}`, Math.round(x[2] * 100)]), `The closest of ${SNOW.pairs.toLocaleString('en-US')} pairs. 100 would mean the same words in the same mix. Rare words count more. ${READ}`]; },
+    'What was my longest streak?': () => { const end = (d) => new Date(+day(d) + 6 * 864e5).toISOString().slice(0, 10), r = SNOW.runs.map((x) => [`${nice(x[0])} to ${nice(end(x[1]))}`, x[2]]); return [`${r[0][1]} weeks in a row with a new class.`, r, `Weeks run from Monday to Sunday. Snowflake found the runs in the dates of ${Y.length} classes.`]; },
+  }, SNOW = JSON.parse($('#snow').textContent), READ = `Snowflake went through ${SNOW.words.toLocaleString('en-US')} words on ${SNOW.pages} class pages.`;
   const box = $('#answer'), qs = $('#qs');
   const ask = (q) => {
-    const [say, bars] = Q[q](), max = Math.max(...bars.map((b) => b[1])); box.textContent = ''; box.append(el('p', 'say', say)); const t = el('dl', 'bars');
-    for (const [k, v] of bars) { const r = el('div', v === max ? 'top' : ''); r.append(el('dt', '', k)); const d = el('dd'), i = el('i'); i.style.width = (v / max) * 100 + '%'; i.setAttribute('aria-hidden', 'true'); d.append(i, el('b', '', v)); r.append(d); t.append(r); }
-    box.append(t); [...qs.children].forEach((b) => { const on = b.textContent === q; b.className = on ? 'on' : ''; b.setAttribute('aria-pressed', on); });
+    const [say, bars, from] = Q[q](), words = typeof bars[0][1] === 'string', max = Math.max(...bars.map((b) => b[1])); box.textContent = ''; box.append(el('p', 'say', say)); const t = el('dl', words ? 'bars words' : 'bars');
+    for (const [k, v] of bars) { const r = el('div', v === max ? 'top' : ''); r.append(el('dt', '', k)); const d = el('dd'); if (!words) { const i = el('i'); i.style.width = (v / max) * 100 + '%'; i.setAttribute('aria-hidden', 'true'); d.append(i); } d.append(el('b', '', v)); r.append(d); t.append(r); }
+    box.append(t); if (from) { const p = el('p', 'from', from + ' '), a = el('a', '', 'See the query'); a.href = 'https://github.com/DesignDelight24/my-2026-machine/blob/main/snowflake/year.sql'; a.target = '_blank'; a.rel = 'noopener'; p.append(a, '.'); box.append(p); }
+    [...qs.children].forEach((b) => { const on = b.textContent === q; b.className = on ? 'on' : ''; b.setAttribute('aria-pressed', on); });
   };
   for (const q of Object.keys(Q)) { const b = el('button', '', q); b.type = 'button'; b.onclick = () => ask(q); qs.append(b); }
   ask(Object.keys(Q)[0]);

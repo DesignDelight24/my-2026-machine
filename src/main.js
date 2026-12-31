@@ -12,7 +12,7 @@ performance.mark('js');
 // The still picture and the words come first; the engine starts right after they are on the screen.
 if ($('#still')) await Promise.race([$('#still').decode().catch(() => {}), new Promise((r) => setTimeout(r, 1500))]);
 await new Promise((r) => { requestAnimationFrame(() => setTimeout(r, 0)); setTimeout(r, 400); });
-try { if (q.has('flat')) throw new Error('asked for'); m = new Machine($('#pc'), { small, still, keep: q.has('still'), maxPixels: small ? 1.1e6 : 2.3e6 }); } catch (e) { console.info('3D is off:', e.message); document.documentElement.classList.add('flat'); }
+try { if (q.has('flat')) throw new Error('asked for'); m = new Machine($('#pc'), { small, still, keep: q.has('still'), least: small ? 0.38 : 0.5, maxPixels: small ? 1.1e6 : 2.3e6 }); } catch (e) { console.info('3D is off:', e.message); document.documentElement.classList.add('flat'); }
 performance.mark('engine');
 
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = text; return e; };
@@ -81,17 +81,19 @@ if (m) {
 go(+(q.get('m') || 0), q.has('m')); if (q.has('straight') && m) { crooked = false; m.turnCooler(false, true); m.settle(); text(); } if (q.has('dark') && m) { dark = 1; light(month); m.settle(); text(); }
 
 if (m) {
-  let last = performance.now(), seen = true, slow = 0, frames = 0; new IntersectionObserver((e) => (seen = e[0].isIntersecting)).observe($('#pc'));
+  let last = performance.now(), seen = true, slow = 0, frames = 0, sum = 0, n = 0; new IntersectionObserver((e) => (seen = e[0].isIntersecting)).observe($('#pc'));
   const num = $('#count b');
   const frame = (dt) => {
     if (darkIn > 0 && (darkIn -= dt) <= 0) { dark = 1; light(month); text(); }
     count += (((month && M[month - 1].classes) || 0) - count) * Math.min(1, dt * 6); num.textContent = Math.round(count); m.draw(still ? 0.0001 : dt);
   };
   const tick = (now) => {
-    if (!m) return; requestAnimationFrame(tick); if (!seen || document.hidden) { last = now; return; }
-    const dt = Math.min(0.05, (now - last) / 1000); last = now; frame(dt); frames++; window.__frames = frames;
+    if (!m) return; requestAnimationFrame(tick); if (!seen || document.hidden) { last = now; sum = n = slow = 0; return; }
+    const real = (now - last) / 1000, dt = Math.min(0.05, real); last = now; frame(dt); frames++; window.__frames = frames;
     if (frames === 2) { document.documentElement.classList.add('live'); performance.mark('picture'); }
-    if (!still) { slow = slow * 0.95 + (dt > 0.03 ? 0.05 : 0); if (slow > 0.6 && frames > 60 && m.scale > 0.55) { m.scale *= 0.85; slow = 0; m.resize(); } } // slower machine: fewer pixels
+    if (!still && frames > 8 && real < 0.5) { // slower phone or PC: after two slow groups of 8 pictures in a row, fewer pixels, as many fewer as it is too slow
+      sum += real; if (++n === 8) { const a = sum / 8; sum = n = 0; slow = a > 0.036 ? slow + 1 : 0; if (slow > 1 && m.scale > m.o.least) { m.scale = Math.max(m.o.least, m.scale * Math.max(0.6, Math.min(0.9, Math.sqrt(0.031 / a)))); slow = 0; m.resize(); } }
+    }
   };
   if (still) { m.time = +(q.get('t') || 2.2); m.spin = 0.7; count = month ? M[month - 1].classes || 0 : 0; }
   window.__m = m; // for the test tools

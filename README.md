@@ -37,11 +37,12 @@ The tests play the page with real clicks, open a saved year without internet, an
 | `src/engine.js`, `src/shaders.js` | plain WebGL2, about 26,000 triangles. The soft shadows of eight lights sit in a small 3D volume that is worked out again when a part goes in |
 | `src/lights.js` | the light patterns |
 | `src/page.js` | the class cells, "Ask the year", "Build yours" |
+| `snowflake/` | three answers of "Ask the year" come from Snowflake: the query, the result and [how it was checked](snowflake/README.md) |
 
 The picture is drawn only when something changes or moves. Without WebGL2 there are 14 still pictures. Without scripts the whole year is still there as a list. With "reduce motion" on, nothing flies in.
 
 ## Not tested, not solved
-- No real iPhone or Android phone yet, only phone sizes in desktop browsers. Safari's engine was tested only with the still pictures.
+- Played on five real phones on December 31, 2026: iPhone 17, iPhone 13, Galaxy S25, Pixel 7 and Moto G71. "Save as one file" was not tried on a phone. No real Mac yet, and no iPad.
 - A browser tab crashed once during testing. It did not happen again in 60 fresh starts, and the cause is unknown.
 
 ## What is new here and what is not

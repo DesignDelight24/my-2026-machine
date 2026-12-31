@@ -94,6 +94,9 @@ blockquote{margin:0 0 1em;font-size:clamp(19px,1.9vw,24px);line-height:1.4;max-w
 .bars div{display:grid;grid-template-columns:minmax(96px,190px) minmax(0,1fr);gap:14px;align-items:center;min-height:32px}
 .bars dt{color:#c6cfdc;font-size:15px;line-height:1.25}.bars dd{margin:0;display:flex;align-items:center;gap:10px;padding-right:34px}
 .bars i{height:12px;border-radius:3px;background:#33506e;min-width:2px}.bars .top i{background:var(--ice)}
+.bars div{padding:4px 0}.bars.words dd{padding-right:0}
+.bars.words b{margin-right:0;font-weight:400;font-size:16px;color:var(--ink)}
+.ask .from{margin:18px 0 16px;color:var(--dim);font-size:15px;line-height:1.5}
 .bars b{font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;margin-right:-34px}
 form{margin-top:26px;max-width:720px;display:grid;gap:16px}
 form[hidden]{display:none}

@@ -586,12 +586,12 @@ class Machine {
   }
   free(r) { if (!r) return; const gl = this.gl; gl.deleteFramebuffer(r.fb); if (r.t) gl.deleteTexture(r.t); if (r.d) r.drb ? gl.deleteRenderbuffer(r.d) : gl.deleteTexture(r.d); if (r.c) gl.deleteRenderbuffer(r.c); }
   resize() {
-    const gl = this.gl, r = this.cv.getBoundingClientRect(), px = this.o.maxPixels || 2.3e6; let d = Math.min(window.devicePixelRatio || 1, 2) * this.scale; d = Math.min(d, Math.sqrt(px / Math.max(1, r.width * r.height)));
+    const gl = this.gl, r = this.cv.getBoundingClientRect(), px = this.o.maxPixels || 2.3e6; const d = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(px / Math.max(1, r.width * r.height))) * this.scale; this.lite = this.scale < 0.7;
     const w = Math.max(2, Math.round(r.width * d)), h = Math.max(2, Math.round(r.height * d)); if (w === this.w && h === this.h) return; this.w = this.cv.width = w; this.h = this.cv.height = h; this.aspect = w / h;
     [this.ms, this.sc, this.rf, this.hz, ...(this.bl || [])].forEach((x) => this.free(x));
-    const n = Math.min(4, gl.getParameter(gl.MAX_SAMPLES)), f = this.hdr ? gl.RGBA16F : gl.RGBA8, m = this.ms = { fb: gl.createFramebuffer(), c: gl.createRenderbuffer(), d: gl.createRenderbuffer(), drb: 1 };
+    const n = Math.min(this.lite ? 2 : 4, gl.getParameter(gl.MAX_SAMPLES)), f = this.hdr ? gl.RGBA16F : gl.RGBA8, m = this.ms = { fb: gl.createFramebuffer(), c: gl.createRenderbuffer(), d: gl.createRenderbuffer(), drb: 1 };
     gl.bindFramebuffer(gl.FRAMEBUFFER, m.fb); gl.bindRenderbuffer(gl.RENDERBUFFER, m.c); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, n, f, w, h); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, m.c); gl.bindRenderbuffer(gl.RENDERBUFFER, m.d); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, n, gl.DEPTH_COMPONENT24, w, h); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, m.d);
-    this.sc = this.target(w, h, { depth: 'tex' }); this.rf = this.target(w >> 1, h >> 1, { depth: 'rb', mips: 1 }); this.hz = this.target(w >> 1, h >> 1); this.bl = []; for (let k = 1; k < 7 && h >> k > 6; k++) this.bl.push(this.target(w >> k, h >> k));
+    this.sc = this.target(w, h, { depth: 'tex' }); this.rf = this.target(w >> 1, h >> 1, { depth: 'rb', mips: 1 }); this.hz = this.target(w >> 1, h >> 1); this.bl = []; for (let k = 1; k < 7 && h >> k > 6; k++) this.bl.push(this.target(w >> k, h >> k)); this.odd = false;
   }
   show(ids, instant) { let ch = false; for (const p of this.parts) { if (p.always || p.never) continue; const want = ids.has(p.parent || p.id); if (want !== p.on) { p.on = want; ch = true; if (want && !instant) { p.t = 0; p.flash = 0; } } if (instant) { p.t = want ? 1 : 0; p.flash = 0; } } if (ch) this.occ(); }
   turnCooler(crooked, instant) { if (this.tiltT === (crooked ? 1 : 0)) return; this.tiltT = crooked ? 1 : 0; if (instant) this.tilt = this.tiltT; this.occ(); }
@@ -627,7 +627,9 @@ class Machine {
     gl.bindTexture(gl.TEXTURE_2D, this.tLed); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, N_LED, GROUPS, gl.RGBA, gl.UNSIGNED_BYTE, this.lights.px);
     this.runVol(this.o.small ? 3 : 6); const vp = this.cam(), mvp = mul(vp, new Float32Array([1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]));
     gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.disable(gl.BLEND); gl.clearColor(0, 0, 0, 1);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, this.rf.fb); gl.viewport(0, 0, this.rf.w, this.rf.h); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); this.sceneMirror(mvp); gl.bindTexture(gl.TEXTURE_2D, this.rf.t); gl.generateMipmap(gl.TEXTURE_2D);
+    if (!this.lite || (this.odd = !this.odd)) { // the reflection in the desk; on a slow machine only in every second picture
+      gl.bindFramebuffer(gl.FRAMEBUFFER, this.rf.fb); gl.viewport(0, 0, this.rf.w, this.rf.h); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); this.sceneMirror(mvp); gl.bindTexture(gl.TEXTURE_2D, this.rf.t); gl.generateMipmap(gl.TEXTURE_2D);
+    }
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.ms.fb); gl.viewport(0, 0, this.w, this.h); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); this.scene(vp, false); gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);
     // outlines
     gl.useProgram(this.P.line.p); gl.bindVertexArray(this.lvao); gl.uniformMatrix4fv(this.P.line.u.uVP, false, vp); gl.uniform1f(this.P.line.u.uTime, this.o.still ? 0 : this.time); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false);
@@ -667,7 +669,7 @@ performance.mark('js');
 // The still picture and the words come first; the engine starts right after they are on the screen.
 if ($('#still')) await Promise.race([$('#still').decode().catch(() => {}), new Promise((r) => setTimeout(r, 1500))]);
 await new Promise((r) => { requestAnimationFrame(() => setTimeout(r, 0)); setTimeout(r, 400); });
-try { if (q.has('flat')) throw new Error('asked for'); m = new Machine($('#pc'), { small, still, keep: q.has('still'), maxPixels: small ? 1.1e6 : 2.3e6 }); } catch (e) { console.info('3D is off:', e.message); document.documentElement.classList.add('flat'); }
+try { if (q.has('flat')) throw new Error('asked for'); m = new Machine($('#pc'), { small, still, keep: q.has('still'), least: small ? 0.38 : 0.5, maxPixels: small ? 1.1e6 : 2.3e6 }); } catch (e) { console.info('3D is off:', e.message); document.documentElement.classList.add('flat'); }
 performance.mark('engine');
 
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = text; return e; };
@@ -736,17 +738,19 @@ if (m) {
 go(+(q.get('m') || 0), q.has('m')); if (q.has('straight') && m) { crooked = false; m.turnCooler(false, true); m.settle(); text(); } if (q.has('dark') && m) { dark = 1; light(month); m.settle(); text(); }
 
 if (m) {
-  let last = performance.now(), seen = true, slow = 0, frames = 0; new IntersectionObserver((e) => (seen = e[0].isIntersecting)).observe($('#pc'));
+  let last = performance.now(), seen = true, slow = 0, frames = 0, sum = 0, n = 0; new IntersectionObserver((e) => (seen = e[0].isIntersecting)).observe($('#pc'));
   const num = $('#count b');
   const frame = (dt) => {
     if (darkIn > 0 && (darkIn -= dt) <= 0) { dark = 1; light(month); text(); }
     count += (((month && M[month - 1].classes) || 0) - count) * Math.min(1, dt * 6); num.textContent = Math.round(count); m.draw(still ? 0.0001 : dt);
   };
   const tick = (now) => {
-    if (!m) return; requestAnimationFrame(tick); if (!seen || document.hidden) { last = now; return; }
-    const dt = Math.min(0.05, (now - last) / 1000); last = now; frame(dt); frames++; window.__frames = frames;
+    if (!m) return; requestAnimationFrame(tick); if (!seen || document.hidden) { last = now; sum = n = slow = 0; return; }
+    const real = (now - last) / 1000, dt = Math.min(0.05, real); last = now; frame(dt); frames++; window.__frames = frames;
     if (frames === 2) { document.documentElement.classList.add('live'); performance.mark('picture'); }
-    if (!still) { slow = slow * 0.95 + (dt > 0.03 ? 0.05 : 0); if (slow > 0.6 && frames > 60 && m.scale > 0.55) { m.scale *= 0.85; slow = 0; m.resize(); } } // slower machine: fewer pixels
+    if (!still && frames > 8 && real < 0.5) { // slower phone or PC: after two slow groups of 8 pictures in a row, fewer pixels, as many fewer as it is too slow
+      sum += real; if (++n === 8) { const a = sum / 8; sum = n = 0; slow = a > 0.036 ? slow + 1 : 0; if (slow > 1 && m.scale > m.o.least) { m.scale = Math.max(m.o.least, m.scale * Math.max(0.6, Math.min(0.9, Math.sqrt(0.031 / a)))); slow = 0; m.resize(); } }
+    }
   };
   if (still) { m.time = +(q.get('t') || 2.2); m.spin = 0.7; count = month ? M[month - 1].classes || 0 : 0; }
   window.__m = m; // for the test tools
