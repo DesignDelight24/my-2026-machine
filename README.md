@@ -48,4 +48,4 @@ The picture is drawn only when something changes or moves. Without WebGL2 there 
 All code in this repository is new. It was started on 2026-12-30, after the challenge opened. The projects the archive shows were made during 2026. They are linked, not copied. No code from other projects is used.
 
 ## How it was made
-Designed and directed by Robert McCullock. The code was written with Claude Code (Claude Opus 5.6). The film of the real PC is mine.
+The year, the PC, the film and the final say are Robert McCullock's. Claude Code (Claude Opus 5.6) suggested the idea, wrote the code and ran the tests.
