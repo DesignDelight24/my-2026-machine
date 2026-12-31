@@ -1,0 +1,12 @@
+{
+  "name": "my-2026-machine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "My 2026 is a PC you can open: a year archive in plain WebGL2, no library.",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node tools/check.cjs play out && node tools/check.cjs access out",
+    "test:others": "node tools/check.cjs others out"
+  },
+  "devDependencies": { "axe-core": "^4.10.0", "playwright": "^1.50.0" }
+}

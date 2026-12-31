@@ -1,5 +1,5 @@
 // node tools/stills.cjs   one square picture per month: shown before the 3D starts, and instead of it where there is no WebGL2
-const { browser } = require('F:/dva-academy/_build130_the_hall/tools/common130.cjs'), http = require('http'), fs = require('fs'), path = require('path'), { spawnSync } = require('child_process'), ROOT = path.resolve(__dirname, '..');
+const { browser } = require('./browser.cjs'), http = require('http'), fs = require('fs'), path = require('path'), { spawnSync } = require('child_process'), ROOT = path.resolve(__dirname, '..');
 const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.mp4': 'video/mp4' };
 const s = http.createServer((q, r) => { const f = path.join(ROOT, q.url.split('?')[0].replace(/\/$/, '/index.html')); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': T[path.extname(f)] || 'x' }); r.end(fs.readFileSync(f)); }).listen(0, async () => {
   let sum = 0; await browser('chip', async (b) => { const c = await b.newContext({ viewport: { width: 900, height: 900 } }), p = await c.newPage(); p.on('pageerror', (e) => console.log('ERROR', e.message));

@@ -1,5 +1,5 @@
 // node tools/film.cjs <out.mp4> <part 0..2>   films the year, one picture at a time (Intel chip). Three parts can run side by side.
-const { browser } = require('F:/dva-academy/_build130_the_hall/tools/common130.cjs'), http = require('http'), fs = require('fs'), path = require('path'), { spawn } = require('child_process'), ROOT = path.resolve(__dirname, '..'), [, , out, part = 0] = process.argv;
+const { browser } = require('./browser.cjs'), http = require('http'), fs = require('fs'), path = require('path'), { spawn } = require('child_process'), ROOT = path.resolve(__dirname, '..'), [, , out, part = 0] = process.argv;
 const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.mp4': 'video/mp4' }, FPS = 30;
 // [seconds, month, yaw, pitch, cooler?]
 const PLAN = [[[4.4, 10, 0.42, 0.12], [1.8, 10, 0.42, 0.12, 1]], [[2.8, 11, 0.36, 0.12], [2.8, 11, 0.36, 0.12, 1], [2.6, 12, 0.7, 0.12]], []][part];

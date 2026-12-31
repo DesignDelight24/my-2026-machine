@@ -1,0 +1,7 @@
+// node tools/gif.cjs <outdir>    the year in pictures, for a gif: power on, then month by month to December
+const { browser } = require('./browser.cjs'), http = require('http'), fs = require('fs'), path = require('path'), ROOT = path.resolve(__dirname, '..'), out = process.argv[2]; fs.mkdirSync(out, { recursive: true });
+const T = { '.html': 'text/html;charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.mp4': 'video/mp4' };
+const s = http.createServer((q, r) => { const f = path.join(ROOT, q.url.split('?')[0].replace(/\/$/, '/index.html')); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': T[path.extname(f)] || 'x' }); r.end(fs.readFileSync(f)); }).listen(0, async () => {
+  await browser('chip', async (b) => { const p = await b.newPage({ viewport: { width: 1200, height: 675 } }); await p.goto(`http://127.0.0.1:${s.address().port}/`); await p.waitForFunction('window.__frames>3'); let n = 0; const shot = async () => p.screenshot({ path: path.join(out, String(n++).padStart(3, '0') + '.png') });
+    for (let k = 0; k < 3; k++) await shot(); await p.click('.go'); for (let m = 1; m <= 12; m++) { await p.evaluate((m) => machine.go(m), m); for (let k = 0; k < (m === 12 ? 16 : 4); k++) { await p.waitForTimeout(m === 12 ? 90 : 120); await shot(); } } console.log(n, 'pictures'); }, 90);
+  s.close(); process.exit(0); });
